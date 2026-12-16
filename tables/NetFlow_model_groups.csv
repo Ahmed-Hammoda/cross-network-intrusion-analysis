@@ -1,0 +1,8 @@
+,value,share of behaviours
+behaviours,17551848,
+distinct feature vectors,12809429,
+behaviours that repeat an earlier vector,4742419,27.0%
+vectors found in more than one network,3512,
+vectors found with more than one family,36618,
+behaviours in those vectors,1839437,10.5%
+behaviours that disagree with their vector's majority family,300257,1.71%

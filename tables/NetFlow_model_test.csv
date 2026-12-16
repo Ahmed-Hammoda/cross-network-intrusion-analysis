@@ -1,0 +1,11 @@
+target,model,validation macro-F1,macro-F1,balanced accuracy,attacks detected %,benign flagged %,alerts that are attacks %,accuracy,macro-F1 (flows),attacks detected % (flows),benign flagged % (flows)
+is_attack,"Best possible (same vector, most common family)",0.952,0.99,0.991,98.968,0.829,98.267,0.991,0.884,98.509,18.97
+is_attack,Majority class,0.423,0.244,0.5,100.0,100.0,32.209,0.322,0.298,100.0,100.0
+is_attack,Logistic regression,0.882,0.9,0.921,95.613,11.339,80.026,0.909,0.83,96.882,27.185
+is_attack,Random forest,0.935,0.952,0.965,98.776,5.713,89.149,0.957,0.864,98.58,22.618
+is_attack,Gradient boosting,0.932,0.971,0.977,98.425,3.1,93.783,0.974,0.877,98.621,20.344
+attack_family,"Best possible (same vector, most common family)",0.971,0.97,0.977,98.968,0.829,98.267,0.99,0.889,98.509,18.97
+attack_family,Majority class,0.042,0.081,0.1,0.0,0.0,,0.678,0.073,0.0,0.0
+attack_family,Logistic regression,0.656,0.462,0.845,98.756,49.982,48.421,0.64,0.399,99.003,72.134
+attack_family,Random forest,0.908,0.82,0.909,98.884,5.596,89.356,0.956,0.739,98.687,22.624
+attack_family,Gradient boosting,0.894,0.754,0.92,99.703,20.103,70.206,0.86,0.655,99.711,33.881

@@ -1,0 +1,11 @@
+,validation behaviours,recall,precision,F1,majority class recall
+Credential attacks,34195,0.972,0.926,0.948,0.0
+Denial of service,60805,0.893,0.938,0.915,0.0
+Web and injection,20008,0.962,0.861,0.909,0.0
+Reconnaissance,35389,0.864,0.87,0.867,0.0
+Malware and botnets,4514,0.848,0.707,0.771,0.0
+Benign,61992,0.647,0.917,0.759,1.0
+Fuzzing and crypto,5066,0.924,0.461,0.615,0.0
+Exploitation and intrusion,10350,0.535,0.352,0.425,0.0
+Interception and spoofing,715,0.945,0.112,0.201,0.0
+Data theft,67,0.955,0.081,0.15,0.0

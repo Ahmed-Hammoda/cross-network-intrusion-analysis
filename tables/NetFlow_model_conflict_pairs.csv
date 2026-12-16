@@ -1,0 +1,9 @@
+,labelled,most common family of the same vector,behaviours
+0,Reconnaissance,Benign,190862
+1,Benign,Reconnaissance,67009
+2,Benign,Credential attacks,11244
+3,Benign,Web and injection,8419
+4,Benign,Denial of service,5864
+5,Credential attacks,Benign,5118
+6,Exploitation and intrusion,Benign,1842
+7,Denial of service,Web and injection,1800

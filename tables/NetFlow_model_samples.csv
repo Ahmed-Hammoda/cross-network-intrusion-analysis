@@ -1,0 +1,12 @@
+family,training part,training sample,validation sample,test part (complete)
+Benign,8224730,316884,61992,1784471
+Denial of service,1304338,303734,60805,279594
+Web and injection,1281545,100037,20008,274812
+Reconnaissance,830343,209084,35389,153915
+Credential attacks,554380,166471,34195,118880
+Exploitation and intrusion,48699,48699,10350,10904
+Fuzzing and crypto,23229,23229,5066,4418
+Malware and botnets,21061,21061,4514,4502
+Interception and spoofing,3486,3486,715,750
+Data theft,312,312,67,69
+Total,12292123,1192997,233101,2632315

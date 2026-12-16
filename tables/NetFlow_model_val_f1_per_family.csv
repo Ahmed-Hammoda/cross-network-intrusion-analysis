@@ -1,0 +1,11 @@
+,validation behaviours,Logistic regression,Random forest,Gradient boosting
+Credential attacks,34195,0.948,0.99,0.991
+Denial of service,60805,0.915,0.99,0.99
+Web and injection,20008,0.909,0.975,0.975
+Data theft,67,0.15,0.977,0.942
+Malware and botnets,4514,0.771,0.928,0.921
+Reconnaissance,35389,0.867,0.909,0.907
+Benign,61992,0.759,0.925,0.899
+Interception and spoofing,715,0.201,0.883,0.857
+Fuzzing and crypto,5066,0.615,0.784,0.786
+Exploitation and intrusion,10350,0.425,0.719,0.677

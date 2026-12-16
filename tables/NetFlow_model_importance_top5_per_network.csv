@@ -1,0 +1,6 @@
+,1,2,3,4,5
+UNSW,SHORTEST_FLOW_PKT,server_psh,OUT_PKTS,DST_TO_SRC_AVG_THROUGHPUT,out_in_ratio
+CIC18,server_fin,SHORTEST_FLOW_PKT,l7_other,NUM_PKTS_512_TO_1024_BYTES,out_in_ratio
+ToN,port_well_known,l7_other,client_syn,client_rst,l7_tls
+BoT,DST_TO_SRC_AVG_THROUGHPUT,port_well_known,out_in_ratio,server_rst,client_syn
+all networks (§6.1),port_well_known,syn_only,client_syn,l7_unknown,DST_TO_SRC_AVG_THROUGHPUT

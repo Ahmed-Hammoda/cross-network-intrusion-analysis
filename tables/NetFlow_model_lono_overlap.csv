@@ -1,0 +1,5 @@
+held-out network,test behaviours whose vector also occurs in the training networks,"macro-F1 unseen, attack / benign (GB)","macro-F1 unseen, family (RF)"
+UNSW,0.0%,0.383,0.147
+CIC18,2.2%,0.471,0.147
+ToN,8.2%,0.664,0.123
+BoT,55.2%,0.2,0.162

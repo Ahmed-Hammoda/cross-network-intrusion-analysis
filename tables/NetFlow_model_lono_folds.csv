@@ -1,0 +1,5 @@
+held-out network,training networks,training behaviours,test behaviours,test families,families not in training,test behaviours whose vector also occurs in the training networks
+UNSW,"CIC18, ToN, BoT",1024585,1405100,6,Fuzzing and crypto,0.0%
+CIC18,"UNSW, ToN, BoT",905534,8945792,6,none,2.2%
+ToN,"UNSW, CIC18, BoT",673071,5637642,7,Interception and spoofing,8.2%
+BoT,"UNSW, CIC18, ToN",975801,1563314,4,Data theft,55.2%

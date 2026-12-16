@@ -159,3 +159,19 @@ modelling, and mutual information ranks the features without a model.
 | 7.3 | Figures and tables with captions | All | ✅ Done |
 | 7.4 | References (datasets and papers) | Ahmed Hamouda | ✅ Done |
 | 7.5 | Reproducibility instructions (README, report Appendix A) | Cyrine Chabbar | ✅ Done |
+
+## Phase 8 — Modelling
+
+Notebooks: `09_modelling_netflow` (merged NetFlow) and `09_modelling_iot23` (CICIoT2023). Same four algorithms on both
+data sets (majority-class baseline, logistic regression, random forest, gradient boosting); two targets (`is_attack`,
+`attack_family`); scores: macro-F1, recall per family, false alarms on benign traffic.
+
+| # | Task | Merged NetFlow (Ahmed Hamouda) | CICIoT2023 (Ahmed Hamouda) |
+|---|---|---|---|
+| 8.1 | Split: grouped by feature vector, stratified 70 / 15 / 15; training sample ≤ 100,000 per network × family; leave-one-network-out folds | ✅ `data/processed/netflow_split.parquet` | ⬜ |
+| 8.2 | Baselines: majority class, logistic regression | ✅ macro-F1 0.882 (attack / benign), 0.656 (family) | ⬜ |
+| 8.3 | Random forest and gradient boosting, tuned on the validation part | ✅ random forest best: macro-F1 0.935 (attack / benign), 0.908 (family) | ⬜ |
+| 8.4 | Test results (split A) | ✅ attack / benign: gradient boosting 0.971; family: random forest 0.820 | ⬜ |
+| 8.5 | Unseen network: train on three networks, test on the fourth (SQ3) | ✅ does not transfer: attack / benign 0.20–0.66 (gradient boosting), family 0.12–0.16 | — (one lab only) |
+| 8.6 | Feature importance and comparison between networks (SQ1, SQ2) | ✅ attack / benign: service port and single-SYN flows; family: packet size, retransmissions; detector of one network on another 0.20–0.74 | ⬜ |
+| 8.7 | Report and docs updated with the results | ⬜ | ⬜ |

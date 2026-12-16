@@ -1,0 +1,13 @@
+,target,model,settings,fit (s),predict (s),macro-F1,balanced accuracy,attacks detected %,benign flagged %,alerts that are attacks %,accuracy
+0,is_attack,Random forest,"min_samples_leaf=1, max_features=sqrt",84.0,1.4,0.935,0.947,94.812,5.37,97.989,0.948
+1,is_attack,Random forest,"min_samples_leaf=1, max_features=0.33",154.8,1.2,0.935,0.947,94.845,5.406,97.977,0.948
+2,is_attack,Random forest,"min_samples_leaf=5, max_features=sqrt",69.4,0.5,0.933,0.95,94.025,3.957,98.498,0.946
+3,is_attack,Random forest,"min_samples_leaf=5, max_features=0.33",102.3,0.5,0.933,0.95,94.128,4.054,98.464,0.946
+4,is_attack,Gradient boosting,max_leaf_nodes=31,20.7,0.9,0.928,0.948,93.295,3.728,98.573,0.941
+5,is_attack,Gradient boosting,max_leaf_nodes=127,27.7,1.3,0.932,0.95,93.807,3.836,98.54,0.944
+6,attack_family,Random forest,"min_samples_leaf=1, max_features=sqrt",56.3,1.4,0.907,0.907,97.174,7.206,97.384,0.941
+7,attack_family,Random forest,"min_samples_leaf=1, max_features=0.33",147.7,1.7,0.908,0.909,97.177,7.164,97.399,0.942
+8,attack_family,Random forest,"min_samples_leaf=5, max_features=sqrt",82.6,1.6,0.887,0.933,98.377,11.737,95.857,0.937
+9,attack_family,Random forest,"min_samples_leaf=5, max_features=0.33",148.0,1.6,0.896,0.932,98.125,10.09,96.408,0.94
+10,attack_family,Gradient boosting,max_leaf_nodes=31,261.4,10.0,0.883,0.933,98.527,15.981,94.45,0.926
+11,attack_family,Gradient boosting,max_leaf_nodes=127,356.1,12.3,0.894,0.931,98.467,14.945,94.788,0.93

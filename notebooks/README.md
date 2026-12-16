@@ -28,13 +28,14 @@ and uses the shared functions of `src/config.py` (`clean`, `map_labels`, `valida
 | `07_eda_iot23.ipynb` | Yassine Mtibaa | 4 | EDA of CICIoT2023: statistics, correlation, normality, chi-square, comparison with NetFlow |
 | `08_features_netflow.ipynb` | Ahmed Hamouda | 5 | feature engineering of the merged NetFlow data → `netflow_features.parquet` (44 features) |
 | `08_features_iot23.ipynb` | Yassine Mtibaa | 5 | feature engineering of CICIoT2023 |
+| `09_modelling_netflow.ipynb` | Ahmed Hamouda | 8 | modelling of the merged NetFlow data: grouped split (§1) → `netflow_split.parquet`; baselines (§2); random forest and gradient boosting (§3); test results (§4); unseen network, train on three networks and test on the fourth (§5); feature importance and comparison between networks (§6) |
 
 ## Run order (to rebuild the data)
 
 The data files are not in the repository (too large). With the raw CSV files in `data/raw/` (see the main README):
 
 1. **NetFlow:** `01_unsw_cleaning` → `02_cic18_cleaning` → `03_ton_cleaning` → `04_bot_cleaning` (any order) →
-   `06_merge_netflow` → `07_eda_netflow` → `08_features_netflow`.
+   `06_merge_netflow` → `07_eda_netflow` → `08_features_netflow` → `09_modelling_netflow`.
 2. **CICIoT2023:** `05_ciciot2023` → `07_eda_iot23` → `08_features_iot23`.
 
 The phase 2 notebooks (`01_unsw` … `04_bot`) only read the raw files; they are not needed to rebuild the data.

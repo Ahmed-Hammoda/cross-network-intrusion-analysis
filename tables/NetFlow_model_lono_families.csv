@@ -1,0 +1,24 @@
+held-out network,family,behaviours,in training,flagged as attack % (GB),correct family % (RF),most frequent prediction (RF)
+UNSW,Benign,1307351,yes,51.3,59.6,Benign
+UNSW,Denial of service,5360,yes,55.8,0.1,Benign
+UNSW,Reconnaissance,13134,yes,74.2,11.4,Benign
+UNSW,Malware and botnets,3802,yes,50.1,0.0,Benign
+UNSW,Exploitation and intrusion,42740,yes,48.2,0.0,Benign
+UNSW,Fuzzing and crypto,32713,NO,49.0,,Benign
+CIC18,Benign,8178232,yes,46.7,69.9,Benign
+CIC18,Denial of service,642600,yes,86.8,4.2,Credential attacks
+CIC18,Credential attacks,94890,yes,99.7,0.0,Reconnaissance
+CIC18,Web and injection,53,yes,69.8,0.0,Interception and spoofing
+CIC18,Malware and botnets,2804,yes,0.0,0.5,Benign
+CIC18,Exploitation and intrusion,27213,yes,51.7,0.0,Benign
+ToN,Benign,2282642,yes,42.2,64.8,Benign
+ToN,Denial of service,573277,yes,45.7,1.3,Benign
+ToN,Reconnaissance,225074,yes,67.2,85.0,Reconnaissance
+ToN,Credential attacks,697124,yes,87.7,0.0,Benign
+ToN,Web and injection,1831103,yes,79.8,0.0,Reconnaissance
+ToN,Malware and botnets,23471,yes,97.4,0.0,Benign
+ToN,Interception and spoofing,4951,NO,53.1,,Benign
+BoT,Benign,21951,yes,71.6,45.8,Benign
+BoT,Denial of service,642187,yes,32.5,7.1,Benign
+BoT,Reconnaissance,898728,yes,18.6,20.5,Benign
+BoT,Data theft,448,NO,86.2,,Benign

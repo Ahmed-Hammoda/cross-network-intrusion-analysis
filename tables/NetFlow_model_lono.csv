@@ -1,0 +1,21 @@
+target,model,held-out network,macro-F1 seen,macro-F1 unseen,drop,attacks detected % seen,attacks detected % unseen,benign flagged % seen,benign flagged % unseen,alerts that are attacks % unseen
+attack_family,Gradient boosting,BoT,0.912,0.137,0.775,99.703,25.175,27.512,76.789,95.837
+attack_family,Gradient boosting,CIC18,0.628,0.125,0.503,99.498,87.147,22.781,49.819,14.102
+attack_family,Gradient boosting,ToN,0.851,0.116,0.735,99.744,59.262,21.861,43.597,66.643
+attack_family,Gradient boosting,UNSW,0.541,0.136,0.405,99.98,22.359,0.028,48.06,3.362
+attack_family,Random forest,BoT,0.913,0.162,0.751,99.685,22.639,26.407,54.162,96.705
+attack_family,Random forest,CIC18,0.672,0.147,0.524,98.313,85.341,3.2,30.1,21.017
+attack_family,Random forest,ToN,0.861,0.123,0.739,98.609,51.755,16.637,35.154,68.393
+attack_family,Random forest,UNSW,0.605,0.147,0.457,99.898,24.797,0.013,40.405,4.387
+is_attack,Gradient boosting,BoT,0.837,0.2,0.637,99.397,24.43,25.398,71.568,95.995
+is_attack,Gradient boosting,CIC18,0.978,0.471,0.507,97.827,86.801,0.552,46.744,14.841
+is_attack,Gradient boosting,ToN,0.93,0.664,0.265,98.065,74.845,13.282,42.202,72.274
+is_attack,Gradient boosting,UNSW,0.999,0.383,0.616,99.775,52.442,0.019,51.261,7.106
+is_attack,Logistic regression,BoT,0.737,0.367,0.37,98.777,55.911,39.024,65.1,98.369
+is_attack,Logistic regression,CIC18,0.824,0.366,0.458,95.778,90.321,7.702,64.045,11.689
+is_attack,Logistic regression,ToN,0.843,0.585,0.258,94.409,81.486,27.373,63.682,65.286
+is_attack,Logistic regression,UNSW,0.837,0.486,0.35,84.562,65.078,4.253,35.721,11.988
+is_attack,Random forest,BoT,0.841,0.335,0.507,99.452,49.295,26.114,74.894,97.882
+is_attack,Random forest,CIC18,0.902,0.184,0.717,98.374,91.091,3.816,88.308,8.827
+is_attack,Random forest,ToN,0.924,0.619,0.305,98.515,75.73,15.107,52.235,68.06
+is_attack,Random forest,UNSW,0.999,0.194,0.805,99.966,84.733,0.03,84.908,6.943

@@ -1,0 +1,9 @@
+target,network,test behaviours,benign share %,macro-F1 (classes present),attacks detected %,benign flagged %,alerts that are attacks %
+attack_family,BoT,233834,1.315,0.922,99.685,26.407,99.648
+attack_family,CIC18,1341096,91.409,0.672,98.313,3.2,74.273
+attack_family,ToN,846604,42.452,0.83,98.609,16.637,88.932
+attack_family,UNSW,210781,93.039,0.617,99.898,0.013,99.83
+is_attack,BoT,233834,1.315,0.841,99.452,26.114,99.651
+is_attack,CIC18,1341096,91.409,0.902,98.374,3.816,70.783
+is_attack,ToN,846604,42.452,0.924,98.515,15.107,89.837
+is_attack,UNSW,210781,93.039,0.999,99.966,0.03,99.599

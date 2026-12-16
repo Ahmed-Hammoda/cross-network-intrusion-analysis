@@ -1,0 +1,11 @@
+target,model,settings,fit (s),macro-F1,balanced accuracy,attacks detected %,benign flagged %,accuracy
+attack_family,"Best possible (same vector, most common family)",,0.0,0.971,0.964,95.077,1.074,0.959
+attack_family,Majority class,,2.1,0.042,0.1,0.0,0.0,0.266
+attack_family,Logistic regression,,452.5,0.656,0.855,97.886,35.33,0.825
+attack_family,Random forest,"min_samples_leaf=1, max_features=0.33",147.7,0.908,0.909,97.177,7.164,0.942
+attack_family,Gradient boosting,max_leaf_nodes=127,356.1,0.894,0.931,98.467,14.945,0.93
+is_attack,"Best possible (same vector, most common family)",,0.0,0.952,0.97,95.077,1.074,0.961
+is_attack,Majority class,,0.6,0.423,0.5,100.0,100.0,0.734
+is_attack,Logistic regression,,7.1,0.882,0.892,92.016,13.55,0.905
+is_attack,Random forest,"min_samples_leaf=1, max_features=sqrt",84.0,0.935,0.947,94.812,5.37,0.948
+is_attack,Gradient boosting,max_leaf_nodes=127,27.7,0.932,0.95,93.807,3.836,0.944

@@ -1,0 +1,24 @@
+network,family,train,val,test,train %,val %,test %
+BoT,Benign,16884,1992,3075,76.9,9.1,14.0
+BoT,Data theft,312,67,69,69.6,15.0,15.4
+BoT,Denial of service,449573,96285,96329,70.0,15.0,15.0
+BoT,Reconnaissance,627078,137289,134361,69.8,15.3,15.0
+CIC18,Benign,5724682,1227663,1225887,70.0,15.0,15.0
+CIC18,Credential attacks,66471,14195,14224,70.1,15.0,15.0
+CIC18,Denial of service,449818,96389,96393,70.0,15.0,15.0
+CIC18,Exploitation and intrusion,18992,4057,4164,69.8,14.9,15.3
+CIC18,Malware and botnets,1963,421,420,70.0,15.0,15.0
+CIC18,Web and injection,37,8,8,69.8,15.1,15.1
+ToN,Benign,1568036,355206,359400,68.7,15.6,15.7
+ToN,Credential attacks,487909,104559,104656,70.0,15.0,15.0
+ToN,Denial of service,401213,86013,86051,70.0,15.0,15.0
+ToN,Interception and spoofing,3486,715,750,70.4,14.4,15.1
+ToN,Malware and botnets,16440,3521,3510,70.0,15.0,15.0
+ToN,Reconnaissance,194181,13460,17433,86.3,6.0,7.7
+ToN,Web and injection,1281508,274791,274804,70.0,15.0,15.0
+UNSW,Benign,915128,196114,196109,70.0,15.0,15.0
+UNSW,Denial of service,3734,805,821,69.7,15.0,15.3
+UNSW,Exploitation and intrusion,29707,6293,6740,69.5,14.7,15.8
+UNSW,Fuzzing and crypto,23229,5066,4418,71.0,15.5,13.5
+UNSW,Malware and botnets,2658,572,572,69.9,15.0,15.0
+UNSW,Reconnaissance,9084,1929,2121,69.2,14.7,16.1

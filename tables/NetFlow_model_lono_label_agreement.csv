@@ -1,0 +1,5 @@
+held-out network,behaviours whose vector is in the fold's training sample %,"of these, same attack / benign label there %"
+UNSW,0.0,65.5
+CIC18,1.3,94.2
+ToN,2.4,55.7
+BoT,38.0,10.9

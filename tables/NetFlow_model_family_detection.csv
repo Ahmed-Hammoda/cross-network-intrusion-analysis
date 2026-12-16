@@ -1,0 +1,24 @@
+family,tested on,behaviours,UNSW,CIC18,ToN,BoT
+Benign,UNSW,196109,0.0,48.7,12.9,75.9
+Benign,CIC18,1225887,80.0,0.7,49.3,20.8
+Benign,ToN,359400,43.1,20.9,9.3,38.6
+Benign,BoT,3075,85.7,68.4,38.5,24.7
+Denial of service,UNSW,821,100.0,32.9,52.5,84.5
+Denial of service,CIC18,96393,44.4,100.0,99.1,87.8
+Denial of service,ToN,86051,23.3,28.1,99.5,38.0
+Denial of service,BoT,96329,69.0,20.9,63.9,100.0
+Reconnaissance,UNSW,2121,100.0,45.2,54.4,85.5
+Reconnaissance,ToN,17433,71.1,51.0,41.2,72.0
+Reconnaissance,BoT,134361,98.0,89.1,34.2,99.5
+Credential attacks,CIC18,14224,0.9,100.0,99.4,99.9
+Credential attacks,ToN,104656,53.5,37.1,98.3,99.7
+Web and injection,CIC18,8,100.0,100.0,87.5,87.5
+Web and injection,ToN,274804,12.0,39.9,99.2,95.6
+Malware and botnets,UNSW,572,100.0,44.2,55.8,88.8
+Malware and botnets,CIC18,420,0.7,100.0,0.0,28.8
+Malware and botnets,ToN,3510,95.0,41.7,99.0,98.1
+Exploitation and intrusion,UNSW,6740,100.0,40.7,52.7,83.7
+Exploitation and intrusion,CIC18,4164,70.7,43.7,40.9,27.9
+Interception and spoofing,ToN,750,69.6,28.4,93.6,2.9
+Fuzzing and crypto,UNSW,4418,100.0,43.8,54.9,76.8
+Data theft,BoT,69,33.3,60.9,84.1,97.1

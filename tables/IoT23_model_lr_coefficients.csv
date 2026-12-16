@@ -1,0 +1,22 @@
+,coefficient (per standard deviation)
+syn_flag_number,4.0191193
+rst_flag_number,1.4977105
+Rate,1.1830391
+psh_flag_number,0.54597193
+proto_GRE,0.46486035
+Max,0.3696482
+proto_ICMP,0.30070806
+Telnet,0.10790046
+SMTP,0.08483097
+DHCP,0.028640967
+SSH,0.02626776
+proto_UDP,0.02292541
+DNS,-0.12229445
+ARP,-0.16291426
+HTTP,-0.1809322
+size_range,-0.22114009
+Min,-0.36260518
+size_cv,-0.41638774
+HTTPS,-0.7451074
+UDP,-0.8079293
+Header_Length,-1.7544848

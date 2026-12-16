@@ -1,0 +1,35 @@
+family,label,test windows,flagged as attack % (Random forest),correct family % (Random forest),most frequent wrong family
+Benign,Benign,29978,19.65,74.41,Reconnaissance
+Denial of service,DDoS ACK fragmentation,29999,99.95,99.71,Benign
+Denial of service,DDoS HTTP flood,4142,99.98,99.28,Reconnaissance
+Denial of service,DDoS ICMP flood,30000,99.99,99.9,Benign
+Denial of service,DDoS ICMP fragmentation,30000,99.99,99.56,Malware and botnets
+Denial of service,DDoS PSH-ACK flood,30018,99.99,99.95,Reconnaissance
+Denial of service,DDoS RST-FIN flood,29960,99.99,98.36,Reconnaissance
+Denial of service,DDoS SYN flood,30050,100.0,99.81,Reconnaissance
+Denial of service,DDoS SlowLoris,3360,99.38,94.14,Benign
+Denial of service,DDoS Synonymous-IP flood,29791,100.0,99.91,Benign
+Denial of service,DDoS TCP flood,30061,100.0,99.93,Web and injection
+Denial of service,DDoS UDP flood,30023,100.0,99.94,Benign
+Denial of service,DDoS UDP fragmentation,30000,99.98,99.61,Benign
+Denial of service,DoS HTTP flood,10268,99.96,99.19,Reconnaissance
+Denial of service,DoS SYN flood,30143,99.99,99.41,Reconnaissance
+Denial of service,DoS TCP flood,29938,99.96,99.76,Web and injection
+Denial of service,DoS UDP flood,29972,99.99,99.71,Malware and botnets
+Reconnaissance,Host discovery,19176,91.96,83.43,Web and injection
+Reconnaissance,OS scan,13686,67.7,64.73,Benign
+Reconnaissance,Ping sweep,326,72.39,61.04,Benign
+Reconnaissance,Port scan,11718,81.36,74.51,Benign
+Reconnaissance,Vulnerability scan,30010,82.35,74.93,Benign
+Credential attacks,Dictionary brute force,1878,77.53,48.51,Reconnaissance
+Web and injection,Backdoor malware,461,82.86,52.49,Reconnaissance
+Web and injection,Browser hijacking,825,84.12,50.18,Reconnaissance
+Web and injection,Command injection,770,88.96,65.19,Reconnaissance
+Web and injection,SQL injection,754,86.47,17.64,Reconnaissance
+Web and injection,Uploading attack,180,88.89,60.56,Reconnaissance
+Web and injection,XSS,562,83.99,56.58,Reconnaissance
+Malware and botnets,Mirai GRE-Eth flood,30000,99.97,99.54,Denial of service
+Malware and botnets,Mirai GRE-IP flood,30000,100.0,99.59,Interception and spoofing
+Malware and botnets,Mirai UDP-Plain,30000,100.0,99.32,Denial of service
+Interception and spoofing,ARP spoofing,30004,87.94,82.03,Benign
+Interception and spoofing,DNS spoofing,25040,93.4,85.94,Reconnaissance

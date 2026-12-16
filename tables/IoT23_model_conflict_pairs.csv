@@ -1,0 +1,9 @@
+,labelled,most common family of the same vector,windows
+0,Benign,Interception and spoofing,1266
+1,Benign,Reconnaissance,931
+2,Reconnaissance,Interception and spoofing,885
+3,Interception and spoofing,Reconnaissance,831
+4,Reconnaissance,Denial of service,655
+5,Denial of service,Reconnaissance,511
+6,Interception and spoofing,Benign,263
+7,Reconnaissance,Benign,189

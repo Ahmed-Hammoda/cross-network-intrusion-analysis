@@ -1,0 +1,8 @@
+,test windows,Logistic regression,Random forest,Gradient boosting,random forest recall,random forest precision
+Denial of service,407725,0.945,0.997,0.997,0.996,0.998
+Malware and botnets,90000,0.975,0.996,0.997,0.995,0.998
+Interception and spoofing,55044,0.496,0.891,0.892,0.838,0.95
+Reconnaissance,74916,0.455,0.792,0.737,0.751,0.837
+Benign,29978,0.494,0.659,0.66,0.744,0.592
+Credential attacks,1878,0.137,0.319,0.221,0.485,0.238
+Web and injection,3552,0.098,0.27,0.218,0.484,0.187

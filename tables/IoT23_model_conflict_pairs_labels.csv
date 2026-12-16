@@ -1,0 +1,9 @@
+,labelled,most common label of the same vector,windows
+0,DDoS SYN flood,DDoS Synonymous-IP flood,32494
+1,DDoS TCP flood,DoS TCP flood,26160
+2,DoS SYN flood,DDoS Synonymous-IP flood,15632
+3,DDoS Synonymous-IP flood,DoS SYN flood,14123
+4,DDoS UDP flood,DoS UDP flood,13847
+5,DoS TCP flood,DDoS TCP flood,13118
+6,DoS UDP flood,DDoS UDP flood,12211
+7,DDoS SYN flood,DoS SYN flood,11798

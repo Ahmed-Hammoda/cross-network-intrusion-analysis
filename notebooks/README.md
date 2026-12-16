@@ -29,6 +29,7 @@ and uses the shared functions of `src/config.py` (`clean`, `map_labels`, `valida
 | `08_features_netflow.ipynb` | Ahmed Hamouda | 5 | feature engineering of the merged NetFlow data → `netflow_features.parquet` (44 features) |
 | `08_features_iot23.ipynb` | Yassine Mtibaa | 5 | feature engineering of CICIoT2023 |
 | `09_modelling_netflow.ipynb` | Ahmed Hamouda | 8 | modelling of the merged NetFlow data: grouped split (§1) → `netflow_split.parquet`; baselines (§2); random forest and gradient boosting (§3); test results (§4); unseen network, train on three networks and test on the fourth (§5); feature importance and comparison between networks (§6) |
+| `09_modelling_iot23.ipynb` | Ahmed Hamouda | 8 | modelling of CICIoT2023: grouped split (§1) → `iot23_split.parquet`; baselines (§2); random forest and gradient boosting (§3); test results per family and per attack label (§4); feature importance and comparison with NetFlow (§5) |
 
 ## Run order (to rebuild the data)
 
@@ -36,7 +37,7 @@ The data files are not in the repository (too large). With the raw CSV files in 
 
 1. **NetFlow:** `01_unsw_cleaning` → `02_cic18_cleaning` → `03_ton_cleaning` → `04_bot_cleaning` (any order) →
    `06_merge_netflow` → `07_eda_netflow` → `08_features_netflow` → `09_modelling_netflow`.
-2. **CICIoT2023:** `05_ciciot2023` → `07_eda_iot23` → `08_features_iot23`.
+2. **CICIoT2023:** `05_ciciot2023` → `07_eda_iot23` → `08_features_iot23` → `09_modelling_iot23`.
 
 The phase 2 notebooks (`01_unsw` … `04_bot`) only read the raw files; they are not needed to rebuild the data.
 The large files (17–27 million rows) need about 16 GB of RAM; the notebooks load only the columns they use.

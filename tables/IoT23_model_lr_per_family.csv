@@ -1,0 +1,8 @@
+,validation windows,recall,precision,F1
+Malware and botnets,30000,0.985,0.961,0.973
+Denial of service,147500,0.863,0.967,0.912
+Interception and spoofing,20000,0.512,0.436,0.471
+Reconnaissance,40323,0.382,0.569,0.457
+Benign,10000,0.586,0.332,0.424
+Credential attacks,1881,0.393,0.165,0.232
+Web and injection,3561,0.573,0.112,0.188

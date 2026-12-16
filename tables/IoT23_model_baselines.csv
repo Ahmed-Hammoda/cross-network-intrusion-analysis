@@ -1,0 +1,7 @@
+target,model,fit (s),macro-F1,balanced accuracy,attacks detected %,benign flagged %,alerts that are attacks %,accuracy
+is_attack,"Best possible (same vector, most common family)",0.0,0.996,0.995,99.986,1.03,99.958,0.999
+is_attack,Majority class,0.1,0.49,0.5,100.0,100.0,96.052,0.961
+is_attack,Logistic regression,2.0,0.612,0.887,83.423,6.02,99.704,0.838
+attack_family,"Best possible (same vector, most common family)",0.0,0.997,0.996,99.986,1.03,99.958,0.999
+attack_family,Majority class,0.7,0.105,0.143,100.0,100.0,96.052,0.582
+attack_family,Logistic regression,21.0,0.522,0.613,95.161,41.42,98.242,0.755

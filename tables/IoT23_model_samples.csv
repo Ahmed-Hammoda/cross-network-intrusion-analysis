@@ -1,0 +1,9 @@
+family,training part,training sample,validation sample,test part (complete)
+Denial of service,1902935,732928,147500,407725
+Malware and botnets,420001,150000,30000,90000
+Reconnaissance,349401,201512,40323,74916
+Interception and spoofing,256797,100000,20000,55044
+Benign,140029,50000,10000,29978
+Web and injection,16594,16594,3561,3552
+Credential attacks,8761,8761,1881,1878
+Total,3094518,1259795,253265,663093

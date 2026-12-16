@@ -1,0 +1,35 @@
+family,label,train,val,test,train %,val %,test %
+Benign,Benign,140029,29993,29978,70.0,15.0,15.0
+Credential attacks,Dictionary brute force,8761,1881,1878,70.0,15.0,15.0
+Denial of service,DDoS ACK fragmentation,140002,29999,29999,70.0,15.0,15.0
+Denial of service,DDoS HTTP flood,19315,4140,4142,70.0,15.0,15.0
+Denial of service,DDoS ICMP flood,140010,29990,30000,70.0,15.0,15.0
+Denial of service,DDoS ICMP fragmentation,140000,30000,30000,70.0,15.0,15.0
+Denial of service,DDoS PSH-ACK flood,139983,29999,30018,70.0,15.0,15.0
+Denial of service,DDoS RST-FIN flood,139992,30048,29960,70.0,15.0,15.0
+Denial of service,DDoS SYN flood,139894,30056,30050,69.9,15.0,15.0
+Denial of service,DDoS SlowLoris,15679,3360,3360,70.0,15.0,15.0
+Denial of service,DDoS Synonymous-IP flood,140316,29893,29791,70.2,14.9,14.9
+Denial of service,DDoS TCP flood,139842,30097,30061,69.9,15.0,15.0
+Denial of service,DDoS UDP flood,139927,30050,30023,70.0,15.0,15.0
+Denial of service,DDoS UDP fragmentation,140000,30000,30000,70.0,15.0,15.0
+Denial of service,DoS HTTP flood,47934,10239,10268,70.0,15.0,15.0
+Denial of service,DoS SYN flood,139799,30058,30143,69.9,15.0,15.1
+Denial of service,DoS TCP flood,140162,29900,29938,70.1,15.0,15.0
+Denial of service,DoS UDP flood,140080,29948,29972,70.0,15.0,15.0
+Interception and spoofing,ARP spoofing,139960,30036,30004,70.0,15.0,15.0
+Interception and spoofing,DNS spoofing,116837,25043,25040,70.0,15.0,15.0
+Malware and botnets,Mirai GRE-Eth flood,140001,29999,30000,70.0,15.0,15.0
+Malware and botnets,Mirai GRE-IP flood,140000,30000,30000,70.0,15.0,15.0
+Malware and botnets,Mirai UDP-Plain,140000,30000,30000,70.0,15.0,15.0
+Reconnaissance,Host discovery,89483,19203,19176,70.0,15.0,15.0
+Reconnaissance,OS scan,64658,13975,13686,70.0,15.1,14.8
+Reconnaissance,Ping sweep,1512,323,326,70.0,14.9,15.1
+Reconnaissance,Port scan,53744,11326,11718,70.0,14.7,15.3
+Reconnaissance,Vulnerability scan,140004,29986,30010,70.0,15.0,15.0
+Web and injection,Backdoor malware,2152,462,461,70.0,15.0,15.0
+Web and injection,Browser hijacking,3897,838,825,70.1,15.1,14.8
+Web and injection,Command injection,3606,774,770,70.0,15.0,15.0
+Web and injection,SQL injection,3514,753,754,70.0,15.0,15.0
+Web and injection,Uploading attack,834,182,180,69.7,15.2,15.1
+Web and injection,XSS,2591,552,562,69.9,14.9,15.2

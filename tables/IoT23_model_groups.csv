@@ -1,0 +1,4 @@
+,attack label (34),family (7),attack / benign (2),attack label (34) %,family (7) %,attack / benign (2) %
+vectors with more than one value,88520,3972,2419,,,
+windows in those vectors,416099,16066,9186,9.41,0.36,0.21
+windows that disagree with their vector's majority,165954,5839,2721,3.75,0.13,0.06

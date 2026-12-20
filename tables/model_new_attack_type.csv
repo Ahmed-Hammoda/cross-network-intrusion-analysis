@@ -1,0 +1,16 @@
+hidden,dataset,test rows,caught % when trained,caught % when hidden,benign flagged % when trained,benign flagged % when hidden
+Credential attacks,IoT23,1878,77.53,72.2,19.65,18.85
+Denial of service,IoT23,407725,99.98,99.15,19.65,24.48
+Interception and spoofing,IoT23,55044,90.42,76.79,19.65,17.03
+Malware and botnets,IoT23,90000,99.99,99.99,19.65,20.22
+Reconnaissance,IoT23,74916,81.94,47.03,19.65,4.1
+Web and injection,IoT23,3552,85.73,81.02,19.65,18.39
+Credential attacks,NetFlow,118880,99.38,79.29,5.71,5.14
+Data theft,NetFlow,69,100.0,94.2,5.71,5.7
+Denial of service,NetFlow,279594,99.84,57.23,5.71,5.54
+Exploitation and intrusion,NetFlow,10904,82.84,64.66,5.71,3.32
+Fuzzing and crypto,NetFlow,4418,99.95,99.57,5.71,5.67
+Interception and spoofing,NetFlow,750,94.67,16.13,5.71,5.7
+Malware and botnets,NetFlow,4502,99.6,68.75,5.71,5.7
+Reconnaissance,NetFlow,153915,95.73,2.41,5.71,4.16
+Web and injection,NetFlow,274812,99.75,18.35,5.71,4.73

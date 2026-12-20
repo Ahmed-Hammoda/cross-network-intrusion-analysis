@@ -1,5 +1,8 @@
 # Report
 
+**Complete report:** [`complete/cross_network_intrusion_report.pdf`](complete/cross_network_intrusion_report.pdf), from the question to the models
+and the dashboard. The folder `final/` holds the earlier report, which stops at feature engineering.
+
 The final written report (LaTeX, written on Overleaf). Export the project from Overleaf and put the
 `.tex` sources and the compiled PDF here.
 

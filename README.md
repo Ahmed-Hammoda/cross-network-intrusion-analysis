@@ -29,6 +29,8 @@ has never seen? Sub-questions in [Phase 1](docs/phase1_business_understanding.md
 | 5 | Feature engineering — selection, extraction / creation / encoding, scaling / transformation, final feature set |
 | 6 | Presentation |
 | 7 | Report |
+| 8 | Modelling — baselines, random forest, gradient boosting, test on unseen networks and unseen attack types |
+| 9 | Deployment — interactive dashboard that detects attacks and explains each decision |
 
 Progress on every task is tracked in the [task board](docs/TASK_BOARD.md).
 
@@ -46,6 +48,8 @@ Progress on every task is tracked in the [task board](docs/TASK_BOARD.md).
 | [CICIoT2023 feature dictionary](docs/ciciot_feature_dictionary.md) | The 39 CICIoT2023 features |
 | [Phase 4 — EDA, NetFlow](docs/phase4_eda_netflow.md) · [report (PDF)](report/eda/phase4_eda_report.pdf) | Statistics, plots, correlation, hypothesis tests of the merged NetFlow data |
 | [Phase 5 — Feature engineering, NetFlow](docs/phase5_features_netflow.md) · [report (PDF)](report/features/phase5_features_report.pdf) · [explained (PDF)](report/features/phase5_explained.pdf) | Creation, encoding, scaling, selection, final 44 features |
+| [Project report (PDF)](report/complete/cross_network_intrusion_report.pdf) | The complete project, from the question to the dashboard |
+| [Slides](presentation/Cross_Network_Intrusion_Detection.pptx) · [video](video/README.md) | Short presentation and how the video is made |
 | [Decision log](docs/decision_log.md) | Every cleaning, integration, EDA and feature decision |
 | [Team plan](docs/team_plan.md) | Who owns which datasets and notebooks |
 | [Notebook guide](notebooks/README.md) | Every notebook, its owner and the run order |
@@ -74,7 +78,10 @@ Then rebuild the processed files by running the notebooks in the order given in 
 ## Repository structure
 
 ```
-├── src/config.py            Shared contract: paths, taxonomy, cleaning / mapping / sampling / quality functions
+├── src/                     Shared code: config.py (rules), redundancy.py, inference.py (raw traffic → explained prediction),
+│                            build_dashboard_assets.py (final models), new_attack_test.py
+├── dashboard/               Streamlit dashboard, one file per page in views/
+├── models/                  The four final models (git-ignored, rebuilt by build_dashboard_assets.py)
 ├── data/raw/                Downloaded datasets (git-ignored)
 ├── data/processed/          Cleaned, merged and feature Parquet files (git-ignored, rebuilt by the notebooks)
 ├── notebooks/               Our code — see notebooks/README.md for what each member delivers
@@ -82,7 +89,8 @@ Then rebuild the processed files by running the notebooks in the order given in 
 ├── figures/                 Plots for the report and slides
 ├── docs/                    Task board, dataset and attack descriptions, phase write-ups, decision log
 ├── report/                  Phase reports (data problems, EDA, feature engineering) and the final report
-└── presentation/            Slides
+├── presentation/            Slides
+└── video/                   Script and recorder of the video
 ```
 
 ## Setup
@@ -93,6 +101,16 @@ cd <repo-name>
 pip install -r requirements.txt
 jupyter notebook
 ```
+
+## Dashboard
+
+```bash
+python -m src.build_dashboard_assets   # once, after the 09 notebooks: final models and samples (about 10 minutes)
+streamlit run dashboard/app.py         # opens http://localhost:8501
+```
+
+Pages: overview, load data (project traffic or your own CSV), train and test, detect and explain, live monitor, results.
+`python -m dashboard.check` verifies the models on raw files and that every explanation adds up to the prediction.
 
 Each notebook starts with:
 
@@ -110,8 +128,8 @@ from src.config import *
 2. Any change to the taxonomy or cleaning rules is agreed by the team first and logged in
    `docs/decision_log.md`.
 3. No scaling, log transforms or encoding per dataset — that is feature engineering (phase 5), done once on
-   the merged data. The project stops before modelling, so there is no train/test split; before any model,
-   the learned steps must be refitted on the training part only.
+   the merged data. The models use a split grouped by feature vector
+   (70 / 15 / 15); the scaling and selection of phase 5 were fitted on all the data (noted as a limitation).
 4. Each member works only in their own notebooks to avoid merge conflicts.
 5. Update your rows in the [task board](docs/TASK_BOARD.md) when you finish a task.
 

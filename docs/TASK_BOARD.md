@@ -171,7 +171,17 @@ data sets (majority-class baseline, logistic regression, random forest, gradient
 | 8.1 | Split: grouped by feature vector, stratified 70 / 15 / 15; training sample ≤ 100,000 per network × family; leave-one-network-out folds | ✅ `data/processed/netflow_split.parquet` | ✅ `data/processed/iot23_split.parquet` (per attack label, ≤ 50,000 windows) |
 | 8.2 | Baselines: majority class, logistic regression | ✅ macro-F1 0.882 (attack / benign), 0.656 (family) | ✅ macro-F1 0.612 (attack / benign), 0.522 (family) |
 | 8.3 | Random forest and gradient boosting, tuned on the validation part | ✅ random forest best: macro-F1 0.935 (attack / benign), 0.908 (family) | ✅ random forest best: macro-F1 0.766 (attack / benign), 0.725 (family) |
-| 8.4 | Test results (split A) | ✅ attack / benign: gradient boosting 0.971; family: random forest 0.820 | ✅ random forest: 0.816 (attack / benign), 0.703 (family); floods ≥ 0.996, web 0.270 |
-| 8.5 | Unseen network: train on three networks, test on the fourth (SQ3) | ✅ does not transfer: attack / benign 0.20–0.66 (gradient boosting), family 0.12–0.16 | — (one lab only) |
+| 8.4 | Test results (split A) | ✅ random forest (chosen on validation): 0.952 (attack / benign), 0.820 (family); gradient boosting 0.971 (attack / benign) | ✅ random forest: 0.816 (attack / benign), 0.703 (family); floods ≥ 0.996, web 0.270 |
+| 8.5 | Unseen network: train on three networks, test on the fourth (SQ3) | ✅ does not transfer: attack / benign 0.18–0.62 (random forest), 0.20–0.66 (gradient boosting); family 0.12–0.16 | — (one lab only) |
 | 8.6 | Feature importance and comparison between networks (SQ1, SQ2) | ✅ attack / benign: service port and single-SYN flows; family: packet size, retransmissions; detector of one network on another 0.20–0.74 | ✅ HTTPS share, largest packet, header length, rate; same kinds of evidence as NetFlow |
-| 8.7 | Report and docs updated with the results | ⬜ | ⬜ |
+| 8.7 | Unseen attack type: hide one family from the training (SQ3), `src/new_attack_test.py` | ✅ caught on average 55.6 % (96.9 % when trained) | ✅ caught on average 79.4 % (89.3 % when trained) |
+| 8.8 | Report and docs updated with the results | ✅ `report/complete` | ✅ `report/complete` |
+
+## Phase 9 — Deployment
+
+| # | Task | Status |
+|---|---|---|
+| 9.1 | Final models saved and checked against the notebooks (100 % equal test predictions) | ✅ `src/build_dashboard_assets.py` |
+| 9.2 | Dashboard: load data, train and test, detect and explain, live monitor, results | ✅ `dashboard/` |
+| 9.3 | Slides (3) | ✅ `presentation/Cross_Network_Intrusion_Detection.pptx` |
+| 9.4 | Video (10 minutes at most) | ⬜ waiting for the three voice recordings, see `video/README.md` |

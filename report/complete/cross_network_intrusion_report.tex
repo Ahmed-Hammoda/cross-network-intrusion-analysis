@@ -1,0 +1,884 @@
+\documentclass[12pt,a4paper]{article}
+\pdfinfoomitdate=1 \pdftrailerid{}% no creation/modification date in the PDF
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[section]{placeins}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{3pt}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\usetikzlibrary{arrows.meta,positioning}
+
+\AddToHook{cmd/subsection/before}{\Needspace{8\baselineskip}}
+% every section (the six phases, references and each appendix) starts on a new page
+\AddToHook{cmd/section/before}{\clearpage}
+
+\geometry{margin=1in}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\textfloatsep}{14pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+
+\graphicspath{{../../figures/}{images/}}
+
+\definecolor{navy}{HTML}{1B2A4A}
+\definecolor{medtech}{HTML}{1A8FA8}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\var}[1]{\texttt{\detokenize{#1}}}
+
+% ---------- interpretation block (same style as the phase reports) ----------
+\newenvironment{interp}{\par\smallskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5pt}\textbf{\color{navy}Interpretation.}\ }{\end{minipage}\par\medskip}
+% a block of text that is never split across two pages
+\newenvironment{keep}{\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\par\medskip}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+
+\newcommand{\fig}[3][0.9\linewidth]{%
+\begin{figure}[!htbp]\centering
+\includegraphics[width=#1,height=.45\textheight,keepaspectratio]{#2}
+\caption{#3}\label{fig:#2}
+\end{figure}}
+
+\newcommand{\shot}[3]{%  dashboard picture: file, share of the page height, caption
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{#1}
+\caption{#3}\label{fig:#1}
+\end{figure}}
+
+\lstdefinestyle{mystyle}{
+    basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible, keepspaces=true,
+    showstringspaces=false, xleftmargin=1.5em, numbers=left, numberstyle=\tiny,
+    keywordstyle=\color{blue}, commentstyle=\color{green!50!black}, stringstyle=\color{red}}
+\lstset{style=mystyle}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{CS434 - Data Science}
+\fancyhead[R]{Cross-Network Intrusion Detection}
+\fancyfoot[C]{\thepage}
+
+\tikzset{
+  pstep/.style={draw, rounded corners, fill=medtech!10, minimum width=2.6cm, minimum height=1.1cm,
+               align=center, font=\footnotesize},
+  data/.style={draw, fill=orange!12, minimum width=2.6cm, minimum height=1.1cm, align=center, font=\footnotesize},
+  flow/.style={-{Stealth[length=2.5mm]}, thick}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\includegraphics[width=7cm]{MEDTECH-LOGO.png}\\
+\vspace{0.5cm}
+{\Large \textbf{Mediterranean Institute of Technology}}\\[0.5cm]
+{\large Computer System Engineering Program}\\
+\vspace{2cm}
+{\LARGE \textbf{Data Science Project Report}}\\[0.3cm]
+{\large Course Code: CS434 -- Data Science}\\[0.6cm]
+{\Large \textbf{Cross-Network Intrusion Detection}}\\[0.2cm]
+{\large From raw network traffic to an explained alert: data, models and dashboard}\\
+\vspace{2cm}
+{\Large \textbf{Submitted By:}}\\[0.2cm]
+{\large Ahmed Hamouda}\\[0.1cm]
+{\large Cyrine Chabbar}\\[0.1cm]
+{\large Yassine Mtibaa}\\
+\vspace{1.2cm}
+{\Large \textbf{Professor:}}\\[0.2cm]
+{\large Dorra Louati}\\[0.6cm]
+{\Large \textbf{Lab Instructor:}}\\[0.2cm]
+{\large Hamza Mouharrar}\\
+\vfill
+\end{titlepage}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Intrusion detection systems that use machine learning are usually built and tested on one network. This project asks
+whether traffic from several networks can be used to detect cyberattacks and name their type reliably, including on a
+network the model has never seen. It follows the CRISP-DM process from the business question to a working dashboard.
+
+\textbf{Data.} Five public datasets, 112 million rows, cover a mixed lab, an office, an industrial IoT network, an IoT
+botnet and 105 real smart devices. After cleaning, the four NetFlow datasets were merged into 17.6 million distinct
+behaviours; CICIoT2023 was analysed next to them. Every attack was mapped to one taxonomy of 9 families.
+
+\textbf{Models.} Logistic regression, random forest and gradient boosting were compared with a simple baseline. The
+random forest was chosen on validation data and then tested once on traffic it had never seen:
+\begin{itemize}
+  \item \textbf{NetFlow:} it catches \textbf{98.8\,\%} of the attacks and flags 5.7\,\% of the normal traffic. It gives
+        the correct type to \textbf{95.6\,\%} of the behaviours.
+  \item \textbf{CICIoT2023:} it catches \textbf{96.9\,\%} of the attacks and gives the correct type to
+        \textbf{93.9\,\%} of the windows. Floods and botnet traffic are recognised almost perfectly.
+\end{itemize}
+
+\textbf{Answers.}
+\begin{enumerate}
+  \item The service and the connection flags reveal an attack; packet sizes tell which type it is.
+  \item The same attack type does not behave the same way in different networks.
+  \item The models are accurate on the networks they learned, but they do not transfer to a new one: the macro-F1 for
+        attack or normal falls from 0.84--1.00 to 0.18--0.62. A new network needs its own training data.
+\end{enumerate}
+
+\textbf{Dashboard.} The final models are available in an interactive dashboard that loads traffic, trains and tests
+models, detects attacks, and explains every decision in plain words.
+
+\newpage
+{\setlength{\parskip}{0pt}\small\tableofcontents}
+\newpage
+
+% ============================================================ 1
+\section{Business Understanding}
+
+\subsection{Context and problem}
+Every network connected to the internet is scanned, flooded and attacked. A \textbf{network intrusion detection system}
+watches the traffic and raises an alert when something looks malicious. Two errors are costly: a \textbf{missed attack},
+and a \textbf{false alarm}, which wastes the analysts' time until real alerts are ignored.
+
+Machine learning can learn what attacks look like from labelled traffic. But an office, a factory and a smart home
+produce very different traffic, and an organisation rarely has labelled attacks of its own. A detector is therefore often
+trained on somebody else's network.
+
+\begin{quote}
+\textbf{Problem.} Security teams need a detector that recognises attacks, says \emph{what kind} of attack it is, explains
+its decision, and whose reliability on a \emph{different} network is known.
+\end{quote}
+
+\subsection{Research questions}
+\textbf{Main question:} \emph{How can traffic collected from different network environments be used to detect cyberattacks
+and identify their type reliably, including on networks the detection model has never seen?}
+
+\begin{table}[H]\centering\small
+\caption{The three sub-questions and where they are answered.}\label{tab:sq}
+\begin{tabular}{lL{10.4cm}L{2.4cm}}
+\toprule
+& Question & Answered in \\
+\midrule
+\textbf{SQ1} & Which traffic characteristics best distinguish normal traffic from attack traffic, and how do they differ
+across attack families? & Sections 4, 7.3 \\
+\textbf{SQ2} & How consistent is the traffic behaviour of the same attack type across different network environments? &
+Sections 4, 7.4 \\
+\textbf{SQ3} & How accurately can a model detect attacks and identify their family, and how much does its performance
+change on a network it was not trained on? & Sections 7.1, 7.2, 7.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Success criteria}
+\begin{enumerate}
+  \item Every question is answered with evidence: tests, effect sizes, or scores on unseen data.
+  \item The key indicators of each attack family are identified.
+  \item The detector catches most attacks with few false alarms, and names the family.
+  \item Its reliability on a new network is measured honestly.
+  \item The work can be understood, used and repeated by others.
+\end{enumerate}
+
+\subsection{Project workflow}
+The project follows CRISP-DM (Figure~\ref{fig:pipeline}). Two data sources go through the same steps in parallel.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.42cm]
+\node[data] (raw) {5 public\\datasets\\(112 M rows)};
+\node[pstep, right=of raw] (clean) {clean\\and map labels\\(Section 3)};
+\node[pstep, right=of clean] (eda) {explore\\and test\\(Section 4)};
+\node[pstep, right=of eda] (fe) {build and select\\features\\(Section 5)};
+\node[pstep, right=of fe] (mod) {split, train,\\choose\\(Section 6)};
+\node[pstep, below=0.8cm of mod] (ev) {test and\\answer SQ1--3\\(Section 7)};
+\node[data, left=of ev] (dash) {dashboard:\\detect, explain\\(Section 8)};
+\draw[flow] (raw) -- (clean); \draw[flow] (clean) -- (eda); \draw[flow] (eda) -- (fe); \draw[flow] (fe) -- (mod);
+\draw[flow] (mod) -- (ev); \draw[flow] (ev) -- (dash);
+\end{tikzpicture}
+\caption{The project pipeline, from the raw files to the dashboard.}\label{fig:pipeline}
+\end{figure}
+
+% ============================================================ 2
+\section{Data Understanding}
+
+\subsection{The five datasets}
+\begin{table}[H]\centering\small
+\caption{Datasets. Rows and attack shares are counted in the loaded files.}\label{tab:datasets}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{L{4.6cm}L{3.2cm}rrr}
+\toprule
+Dataset & Network & Rows & Attack \% & Attack labels \\
+\midrule
+NF-UNSW-NB15-v3 \cite{unsw} & Mixed lab & 2,365,424 & 5.4 & 9 \\
+NF-CSE-CIC-IDS2018-v3 \cite{cic2018} & Office & 20,115,529 & 12.9 & 14 \\
+NF-ToN-IoT-v3 \cite{ton} & Industrial IoT & 27,520,260 & 39.0 & 9 \\
+NF-BoT-IoT-v3 \cite{bot} & IoT botnet & 16,933,808 & 99.7 & 4 \\
+CICIoT2023 \cite{ciciot2023} & 105 real IoT devices & 45,019,243 & 97.7 & 33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{NetFlow v3 (first four):} one row is \textbf{one connection}, described by 53 features: bytes, packets,
+        duration, ports, TCP flags, packet sizes. The University of Queensland extracted the four datasets with the same
+        tool \cite{luay2025,sarhan2022}, so a column means the same thing everywhere.
+  \item \textbf{CICIoT2023:} one row is \textbf{a window of up to 100 packets}, described by 39 statistics: share of
+        packets per protocol and flag, packet sizes, rate. There is no port number and no direction of traffic.
+\end{itemize}
+
+\subsection{One taxonomy for every attack}
+The datasets name their attacks differently (54 labels). Each label was mapped to one of \textbf{9 families}: denial of
+service, reconnaissance, credential attacks, web and injection, malware and botnets, exploitation and intrusion,
+interception and spoofing, fuzzing and crypto, and data theft. The same mapping, in \file{src/config.py}, is used for
+all five datasets.
+
+\fig[0.72\linewidth]{NetFlow_eda_families.png}{Share of each family in the merged NetFlow data, in distinct behaviours and
+in flows.}
+
+\subsection{Quality issues}
+\begin{table}[H]\centering\small
+\caption{The main problems found in the raw data.}\label{tab:issues}
+\begin{tabular}{L{4.2cm}L{6.6cm}L{3.4cm}}
+\toprule
+Problem & Evidence & Dataset \\
+\midrule
+Division by zero & 387,350 missing and 1,716,860 infinite rates & BoT-IoT, UNSW \\
+Duplicated captures & 628,474 and 1,816,137 rows; 51\,\% of CICIoT2023 & all \\
+Wrong attack labels & 105,550 ``slow HTTP'' flows are refused FTP connections & CIC-2018 \\
+Attack labels on normal traffic & 150,600 flows identical to normal flows of the same machines & CIC-2018 \\
+Web attacks on DNS traffic & 1,261,353 flows labelled XSS or injection on port 53 & ToN-IoT \\
+Columns that give the answer away & IP addresses, timestamps, time-to-live, TCP window & all \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================ 3
+\section{Data Preparation}
+
+\subsection{Cleaning}
+Every treatment was proposed with evidence, agreed, and recorded in the decision log before being applied.
+\begin{enumerate}
+  \item \textbf{Broken columns.} The two bytes-per-second columns were dropped. Deleting the affected rows instead would
+        have removed 65\,\% of the normal traffic of BoT-IoT.
+  \item \textbf{Duplicates} were removed.
+  \item \textbf{Wrong labels} were removed, not corrected: relabelling would invent labels.
+  \item \textbf{One row per behaviour.} Identical flows were merged into one row with a counter, so a flood that repeats
+        one flow a million times does not dominate the analysis.
+  \item \textbf{Extreme values were kept.} In this data, the outliers are often the attacks.
+\end{enumerate}
+
+\begin{table}[H]\centering\small
+\caption{Effect of the cleaning.}\label{tab:cleaning}
+\begin{tabular}{lrrL{6.6cm}}
+\toprule
+Dataset & Raw rows & Clean rows & Main removals \\
+\midrule
+UNSW & 2,365,424 & 1,405,100 & 14,815 duplicates \\
+CIC-2018 & 20,115,529 & 8,945,792 & 628,474 duplicates; 202,018 wrongly labelled \\
+ToN-IoT & 27,520,260 & 5,637,642 & 1,816,137 duplicates; 1,261,353 web attacks on DNS \\
+BoT-IoT & 16,933,808 & 1,563,315 & none, only merged into behaviours \\
+\textbf{Merged NetFlow} & 66,935,021 & \textbf{17,551,848} & stands for 63,012,224 flows \\
+\textbf{CICIoT2023} & 45,019,243 & \textbf{4,420,714} & 24.3 M duplicates; at most 200,000 rows per label \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Integration}
+The four NetFlow datasets have the same columns, so they were stacked into one table. CICIoT2023 was \textbf{not} merged:
+a window of 100 packets and a connection are different units, and the two sets of columns do not measure the same things.
+It has its own features and models, and is compared with NetFlow family by family.
+
+\subsection{Preventing leakage}
+A model must learn the attack, not the lab. Four kinds of columns are never features:
+\begin{itemize}
+  \item addresses and random identifiers, which name the attacker's machine;
+  \item timestamps, which reveal the schedule of the experiment;
+  \item time-to-live and TCP window, which depend on the operating system of each lab machine;
+  \item the name of the dataset and the flow counter.
+\end{itemize}
+
+% ============================================================ 4
+\section{Exploratory Data Analysis}
+
+\subsection{Normal and attack traffic}
+\fig[0.98\linewidth]{NetFlow_eda_benign_vs_attack.png}{NetFlow: bytes and packets sent by normal and attack traffic in each
+network (stratified sample, log scale).}
+
+\begin{table}[H]\centering\small
+\caption{NetFlow: median of normal and attack traffic in each network.}\label{tab:benatt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Bytes sent} & \multicolumn{2}{c}{Packets sent} & \multicolumn{2}{c}{Duration (ms)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Network & Normal & Attack & Normal & Attack & Normal & Attack \\
+\midrule
+UNSW & 2,750 & 814 & 40 & 10 & 95 & 716 \\
+CIC-2018 & 1,369 & 510 & 8 & 5 & 2,845 & 3,334 \\
+ToN-IoT & 65 & 637 & 1 & 6 & 22 & 377 \\
+BoT-IoT & 120 & 44 & 3 & 1 & 31 & 51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{interp}
+Attacks and normal traffic differ inside every network, but \textbf{in opposite directions}. In UNSW, attacks are smaller
+than normal traffic (814 against 2,750 bytes). In ToN-IoT they are larger (637 against 65 bytes). Normal traffic itself
+changes by a factor of 40 from one network to another. A rule such as ``attacks send more data'' is right in one network
+and wrong in the next.
+\end{interp}
+
+\subsection{Choice of the tests}
+Shapiro--Wilk and D'Agostino--Pearson reject normality for every variable in both data sources, raw and after a logarithm
+(all $p < 10^{-20}$). Rank-based tests are therefore used. With millions of rows almost every p-value is close to zero, so
+the conclusions rest on the \textbf{effect sizes}, and p-values are Bonferroni-corrected.
+
+\subsection{Hypothesis tests}
+\begin{keep}
+\textbf{Test 1 (SQ1): Mann--Whitney U, attack against normal traffic in each network.}
+\begin{itemize}
+  \item \textbf{H$_0$:} both have the same distribution. \textbf{H$_1$:} they differ. 4 variables $\times$ 4 networks = 16
+        tests.
+  \item \textbf{Assumptions:} independent rows (one per behaviour); normality is not required.
+  \item \textbf{Result:} H$_0$ is rejected in all 16 tests (corrected $p < 10^{-180}$). The rank-biserial effect size goes
+        from $r = -0.73$ in UNSW (attacks smaller) to $r = +0.69$ in ToN-IoT (attacks larger).
+  \item \textbf{Decision ($\alpha = 0.05$):} reject H$_0$. Attacks differ from normal traffic, but the direction depends on
+        the network.
+\end{itemize}
+\end{keep}
+
+\begin{keep}
+\textbf{Test 2 (SQ1): chi-square, protocol and attack family in CICIoT2023.}
+\begin{itemize}
+  \item \textbf{H$_0$:} protocol and family are independent. \textbf{H$_1$:} they are associated.
+  \item \textbf{Assumptions:} independent windows; every expected count is at least 5.
+  \item \textbf{Result:} $\chi^2(24) = 3{,}331{,}689$, $p < 0.001$, Cram\'er's $V = 0.43$.
+  \item \textbf{Decision ($\alpha = 0.05$):} reject H$_0$. The association is strong: GRE means the Mirai botnet, ICMP means
+        denial of service.
+\end{itemize}
+\end{keep}
+
+\begin{keep}
+\textbf{Test 3 (SQ2): Kolmogorov--Smirnov, denial of service in two networks.}
+\begin{itemize}
+  \item \textbf{H$_0$:} denial-of-service flows have the same distribution in both networks. \textbf{H$_1$:} they differ.
+        6 pairs of networks $\times$ 2 variables = 12 tests.
+  \item \textbf{Assumptions:} independent samples. Denial of service is the only family present in all four networks.
+  \item \textbf{Result:} H$_0$ is rejected in all 12 tests. The distance $D$ (0 = identical, 1 = no overlap) is above 0.3 in
+        9 of them and reaches 0.99.
+  \item \textbf{Decision ($\alpha = 0.05$):} reject H$_0$. The same attack family behaves differently in each network.
+\end{itemize}
+\end{keep}
+
+\fig[0.74\linewidth]{NetFlow_eda_ks_dos.png}{Denial of service in the four NetFlow networks: cumulative distributions of
+bytes and duration.}
+
+\begin{interp}
+A denial-of-service flow lasts 0.4\,s in ToN-IoT and 29\,s in BoT-IoT (medians): the two distributions hardly overlap
+(Figure~\ref{fig:NetFlow_eda_ks_dos.png}). This already suggests that a detector trained on some networks will have difficulty with a new one, which
+Section~7.5 measures.
+\end{interp}
+
+% ============================================================ 5
+\section{Feature Engineering}
+
+\subsection{Creation, encoding and scaling}
+\begin{itemize}
+  \item \textbf{Created features} describe behaviour instead of volume: average packet size, bytes received per byte
+        sent, ``one packet only'', ``SYN only'' (a half-open connection, typical of scans), variation of the packet sizes.
+  \item \textbf{Encoding.} Port 443 is not ``more'' than port 80. Ports became three ranges, protocols and applications
+        became yes/no columns, and each TCP flag has its own column.
+  \item \textbf{Scaling.} Skewed values were transformed (logarithm, or Yeo--Johnson for CICIoT2023), then scaled with the
+        median and the interquartile range, so that the attacks do not set the scale.
+\end{itemize}
+
+\subsection{Selection}
+\begin{table}[H]\centering\small
+\caption{Features removed at each step.}\label{tab:selection}
+\begin{tabular}{L{8.4cm}rr}
+\toprule
+Step & NetFlow & CICIoT2023 \\
+\midrule
+Candidates & 72 & 51 \\
+Copies of another column & 0 & 5 \\
+Fingerprints of the lab or of the capture & 2 & 8 \\
+Almost constant ($\geq$ 99.5\,\% one value) & 3 & 5 \\
+Correlated pairs (test rejects $|\rho| \leq 0.90$) & 14 & 4 \\
+Exact linear dependence & 1 & 2 \\
+Variance inflation factor above 10 & 8 & 6 \\
+\midrule
+\textbf{Final features} & \textbf{44} & \textbf{21} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{interp}
+The two most informative NetFlow features are ones we created: average packet size and bytes received per byte sent
+(mutual information with the attack family: 1.17 each). Both final sets pass every check before modelling: no missing value, no identifier, no pair above
+$|\rho| = 0.90$, and no variance inflation factor above 10.
+\end{interp}
+
+% ============================================================ 6
+\section{Modelling}
+
+\subsection{Two questions, two data sources}
+For each data source, one model answers \textbf{``attack or normal?''} and a second one answers \textbf{``which type?''}.
+The final system therefore has four models.
+
+\subsection{A fair split}
+\begin{itemize}
+  \item \textbf{70\,\% training, 15\,\% validation, 15\,\% test}, with the same mix of networks and families in each part.
+  \item \textbf{Identical rows stay together.} 27\,\% of the NetFlow behaviours and 15\,\% of the CICIoT2023 windows have
+        the same feature values as another row. All copies go to the same part, so the test part contains nothing the model
+        has already seen.
+  \item \textbf{Balanced training.} Large groups are limited (100,000 rows per network and family for NetFlow, 50,000 per
+        label for CICIoT2023) and the classes are weighted. The test part is complete and keeps the original mix.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Size of the parts.}\label{tab:split}
+\begin{tabular}{lrrr}
+\toprule
+& Training sample & Validation sample & Test part (complete) \\
+\midrule
+NetFlow (behaviours) & 1,192,997 & 233,101 & 2,632,315 \\
+CICIoT2023 (windows) & 1,259,795 & 253,265 & 663,093 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The four algorithms}
+\begin{table}[H]\centering\small
+\caption{Algorithms and the settings that were tried.}\label{tab:algos}
+\begin{tabular}{L{3.2cm}L{6.2cm}L{4.8cm}}
+\toprule
+Algorithm & Why & Settings tried \\
+\midrule
+Majority class & The score to beat & none \\
+Logistic regression & Simple and linear & balanced class weights \\
+Random forest & Handles skewed and mixed features, and can be explained exactly & 200 trees; leaf 1, 5 (and 20 for CICIoT2023);
+$\sqrt{p}$ or 33\,\% of the features \\
+Gradient boosting & Often the best on tables & 300 rounds; 31 or 127 leaves; L2 = 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Metric.} With 68\,\% normal traffic, a model that always answers ``normal'' is right 68\,\% of the time and useless.
+Models are therefore compared with \textbf{macro-F1}, which gives every class the same weight. We also report the two
+numbers a security team cares about: the share of attacks caught, and the share of normal traffic flagged.
+
+\subsection{Choosing the model}
+\begin{table}[H]\centering\small
+\caption{Macro-F1 on the validation part. The best model is in bold.}\label{tab:val}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{NetFlow} & \multicolumn{2}{c}{CICIoT2023} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Attack or normal & Type & Attack or normal & Type \\
+\midrule
+Majority class & 0.423 & 0.042 & 0.490 & 0.105 \\
+Logistic regression & 0.882 & 0.656 & 0.612 & 0.522 \\
+Gradient boosting & 0.932 & 0.894 & 0.703 & 0.701 \\
+\textbf{Random forest} & \textbf{0.935} & \textbf{0.908} & \textbf{0.766} & \textbf{0.725} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{interp}
+The \textbf{random forest is the final model} in all four cases (Table~\ref{tab:val}). Its best settings are a smallest leaf of 1 row for
+NetFlow and 5 rows for CICIoT2023, with 33\,\% of the features tried at each split. The choice was made before the test part
+was opened.
+\end{interp}
+
+% ============================================================ 7
+\section{Evaluation}
+
+\subsection{Attack or normal?}
+\begin{table}[H]\centering\small
+\caption{Attack or normal, on the complete test part.}\label{tab:testbin}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Data & Model & Macro-F1 & Attacks caught & Normal flagged & Correct \\
+\midrule
+NetFlow & Logistic regression & 0.900 & 95.6\,\% & 11.3\,\% & 90.9\,\% \\
+& \textbf{Random forest (final)} & \textbf{0.952} & \textbf{98.8\,\%} & \textbf{5.7\,\%} & \textbf{95.7\,\%} \\
+& Gradient boosting & 0.971 & 98.4\,\% & 3.1\,\% & 97.4\,\% \\
+\midrule
+CICIoT2023 & Logistic regression & 0.663 & 86.8\,\% & 5.8\,\% & 87.1\,\% \\
+& \textbf{Random forest (final)} & \textbf{0.816} & \textbf{96.9\,\%} & \textbf{19.7\,\%} & \textbf{96.1\,\%} \\
+& Gradient boosting & 0.763 & 93.2\,\% & 4.9\,\% & 93.3\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{interp}
+\begin{itemize}
+  \item \textbf{NetFlow:} the final model misses about one attack in 80 and flags one normal behaviour in 18. Gradient
+        boosting did slightly better on the test part. The random forest is kept, because changing the choice after seeing
+        the test results would make the test unfair.
+  \item \textbf{CICIoT2023:} the model catches almost all attacks but flags one normal window in five. The data has no port
+        number and no direction of traffic, the clues that identify quiet attacks in NetFlow. Where false alarms cost
+        more than missed attacks, gradient boosting or a higher alert level is the better setting.
+\end{itemize}
+\end{interp}
+
+\subsection{Which type of attack?}
+\begin{table}[H]\centering\small
+\caption{Random forest: results for each type on the complete test part. Recognised = share of the type given the correct
+answer.}\label{tab:fam}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{NetFlow} & \multicolumn{3}{c}{CICIoT2023} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Type & Test rows & Recognised & F1 & Test rows & Recognised & F1 \\
+\midrule
+Denial of service & 279,594 & 99.4\,\% & 0.991 & 407,725 & 99.6\,\% & 0.997 \\
+Web and injection & 274,812 & 99.3\,\% & 0.964 & 3,552 & 48.4\,\% & 0.270 \\
+Credential attacks & 118,880 & 99.2\,\% & 0.955 & 1,878 & 48.5\,\% & 0.319 \\
+Reconnaissance & 153,915 & 95.7\,\% & 0.881 & 74,916 & 75.1\,\% & 0.792 \\
+Normal traffic & 1,784,471 & 94.4\,\% & 0.969 & 29,978 & 74.4\,\% & 0.659 \\
+Data theft & 69 & 89.9\,\% & 0.939 & -- & -- & -- \\
+Malware and botnets & 4,502 & 88.4\,\% & 0.897 & 90,000 & 99.5\,\% & 0.996 \\
+Fuzzing and crypto & 4,418 & 88.8\,\% & 0.730 & -- & -- & -- \\
+Interception and spoofing & 750 & 88.8\,\% & 0.619 & 55,044 & 83.8\,\% & 0.891 \\
+Exploitation and intrusion & 10,904 & 65.0\,\% & 0.254 & -- & -- & -- \\
+\midrule
+\textbf{All (macro-F1)} & & & \textbf{0.820} & & & \textbf{0.703} \\
+\textbf{All (correct)} & & \textbf{95.6\,\%} & & & \textbf{93.9\,\%} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fig[0.72\linewidth]{NetFlow_model_test_confusion.png}{NetFlow: where each true type goes (random forest, complete test part,
+each row = 100\,\%).}
+
+\begin{interp}
+\begin{itemize}
+  \item \textbf{Loud attacks are easy.} Floods are recognised in more than 99\,\% of the cases in both data sources, and so
+        is the Mirai botnet in CICIoT2023.
+  \item \textbf{Quiet attacks depend on the data.} NetFlow recognises 99\,\% of the web and password attacks, CICIoT2023 about
+        half. One web request looks like another unless the port or the content is visible, and CICIoT2023 shows neither.
+  \item \textbf{Exploitation} is the hardest type in NetFlow: an exploit is often one normal-looking request to a normal
+        service.
+\end{itemize}
+\end{interp}
+
+\subsection{SQ1: what reveals an attack?}
+Each feature was scrambled in turn, and the loss of macro-F1 measured (permutation importance). For NetFlow, attack or
+normal was measured on the gradient boosting model; the other three columns of Table~\ref{tab:imp} come from the random forests.
+
+\begin{table}[H]\centering\small
+\caption{The four features that matter most for each question (macro-F1 lost without the feature).}\label{tab:imp}
+\begin{tabular}{L{2.2cm}L{6cm}L{6cm}}
+\toprule
+& Attack or normal? & Which type? \\
+\midrule
+NetFlow & well-known service port (0.085); SYN only (0.074); client SYN flag (0.035); application not recognised (0.035) &
+average packet size (0.141); smallest packet (0.102); bytes sent again (0.094); lifetime of the DNS answer (0.060) \\
+\addlinespace
+CICIoT2023 & share of HTTPS packets (0.156); largest packet (0.099); header length (0.097); packet rate (0.054) & share of HTTPS
+packets (0.101); largest packet (0.100); packet rate (0.098); header length (0.098) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fig[0.86\linewidth]{NetFlow_model_importance_per_family.png}{NetFlow: which features each family depends on.}
+
+\begin{interp}
+\textbf{Answer to SQ1.} The \textbf{service and the connection flags} reveal an attack, and the \textbf{packet sizes} tell
+which type it is. Several families have a signature of their own (Figure~\ref{fig:NetFlow_model_importance_per_family.png}):
+\begin{itemize}
+  \item \textbf{scans:} connections that only send a SYN (NetFlow);
+  \item \textbf{password attacks:} SSH traffic (CICIoT2023);
+  \item \textbf{the Mirai botnet:} GRE tunnel packets (CICIoT2023);
+  \item \textbf{spoofing:} the smallest packet of the exchange, in both data sources.
+\end{itemize}
+\end{interp}
+
+\subsection{SQ2: does the same attack behave the same everywhere?}
+One detector was trained on each network alone and then tested on all four.
+
+\begin{table}[H]\centering\small
+\caption{Detector of one network tested on another: macro-F1 for attack or normal (gradient boosting). Bold: at home.}\label{tab:cross}
+\begin{tabular}{lrrrr}
+\toprule
+Trained on $\backslash$ tested on & UNSW & CIC-2018 & ToN-IoT & BoT-IoT \\
+\midrule
+UNSW & \textbf{0.999} & 0.200 & 0.384 & 0.471 \\
+CIC-2018 & 0.382 & \textbf{0.974} & 0.546 & 0.386 \\
+ToN-IoT & 0.621 & 0.470 & \textbf{0.941} & 0.332 \\
+BoT-IoT & 0.261 & 0.652 & 0.738 & \textbf{0.881} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{interp}
+\textbf{Answer to SQ2.} The behaviour is \textbf{not consistent}.
+\begin{itemize}
+  \item Every detector is good at home (0.88--1.00) and clearly weaker elsewhere (0.20--0.74, Table~\ref{tab:cross}).
+  \item The networks do not rely on the same features: the rank correlation between their importances is only
+        $-0.08$ to $0.49$. The UNSW detector depends mostly on the smallest packet, which works only in that lab.
+  \item This confirms the Kolmogorov--Smirnov tests of Section~4, where denial of service already differed in all 12 comparisons.
+  \item What is shared is the \emph{kind} of clue: service and flags for attack or normal, packet size for the type.
+\end{itemize}
+\end{interp}
+
+\subsection{SQ3: what happens on something new?}
+\textbf{A new network.} The model was trained on three networks and tested on the fourth, four times.
+
+\begin{table}[H]\centering\small
+\caption{Random forest, attack or normal: the same test network, when it was part of the training and when it was
+not.}\label{tab:lono}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Network known} & \multicolumn{2}{c}{Network never seen} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test network & Macro-F1 & Normal flagged & Macro-F1 & Normal flagged \\
+\midrule
+UNSW & 0.999 & 0.03\,\% & 0.194 & 84.9\,\% \\
+CIC-2018 & 0.902 & 3.8\,\% & 0.184 & 88.3\,\% \\
+ToN-IoT & 0.924 & 15.1\,\% & 0.619 & 52.2\,\% \\
+BoT-IoT & 0.841 & 26.1\,\% & 0.335 & 74.9\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A new attack type.} On the known networks, one attack type was removed from the training, and the model was tested on
+it.
+
+\begin{table}[H]\centering\small
+\caption{Share of the attacks caught (random forest, attack or normal), when the type was part of the training and when it was
+not.}\label{tab:newattack}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{NetFlow} & \multicolumn{2}{c}{CICIoT2023} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Attack type & Known & Never seen & Known & Never seen \\
+\midrule
+Fuzzing and crypto & 100.0\,\% & 99.6\,\% & -- & -- \\
+Data theft & 100.0\,\% & 94.2\,\% & -- & -- \\
+Credential attacks & 99.4\,\% & 79.3\,\% & 77.5\,\% & 72.2\,\% \\
+Malware and botnets & 99.6\,\% & 68.8\,\% & 100.0\,\% & 100.0\,\% \\
+Exploitation and intrusion & 82.8\,\% & 64.7\,\% & -- & -- \\
+Denial of service & 99.8\,\% & 57.2\,\% & 100.0\,\% & 99.2\,\% \\
+Web and injection & 99.8\,\% & 18.4\,\% & 85.7\,\% & 81.0\,\% \\
+Interception and spoofing & 94.7\,\% & 16.1\,\% & 90.4\,\% & 76.8\,\% \\
+Reconnaissance & 95.7\,\% & 2.4\,\% & 81.9\,\% & 47.0\,\% \\
+\midrule
+\textbf{Average of the types} & \textbf{96.9\,\%} & \textbf{55.6\,\%} & \textbf{89.3\,\%} & \textbf{79.4\,\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{interp}
+\textbf{Answer to SQ3.}
+\begin{itemize}
+  \item \textbf{On the networks it learned}, the model is accurate: 95.7\,\% correct decisions for attack or normal in NetFlow,
+        and 95.6\,\% correct types.
+  \item \textbf{On a new network it is not reliable.} It flags 52--88\,\% of the normal traffic (Table~\ref{tab:lono}), because normal traffic
+        looks different there. The same traffic can even have the opposite label: of the BoT-IoT behaviours that also occur
+        in the training networks, only 11\,\% have the same attack or normal label there. Gradient boosting (0.20--0.66) and
+        logistic regression (0.37--0.59) do not solve the problem, and the attack type is lost as well (macro-F1 0.15--0.16).
+  \item \textbf{On a new attack type} the result depends on the attack (Table~\ref{tab:newattack}). New types that resemble known attacks are still caught: fuzzing (99.6\,\%), data theft (94.2\,\%) and, in CICIoT2023, floods and Mirai ($>$ 99\,\%). Others are almost invisible in NetFlow when they are new: reconnaissance (2.4\,\%), spoofing (16.1\,\%) and web attacks (18.4\,\%). The name of a new type can never be right, because the model only knows the names it learned.
+\end{itemize}
+\textbf{Consequence:} a detector must be trained on examples from the network it will protect, and retrained when new attack
+types appear.
+\end{interp}
+
+% ============================================================ 8
+\section{Deployment: the Dashboard}
+
+\subsection{Purpose and design}
+A score does not help an analyst who has to decide what to do with an alert. The dashboard puts the final models in the hands
+of a user, and was designed around three needs: \textbf{see} what is happening, \textbf{understand} each decision, and
+\textbf{control} the detector. It is written in Python with Streamlit \cite{streamlit} and Plotly, and runs on one computer:
+\begin{center}\texttt{streamlit run dashboard/app.py}\end{center}
+
+\begin{table}[H]\centering\small
+\caption{The pages of the dashboard.}\label{tab:pages}
+\begin{tabular}{L{3.2cm}L{11.2cm}}
+\toprule
+Page & What the user can do \\
+\midrule
+Overview & See the scores, the workflow and the state of the models \\
+Load data & Open the test traffic or a CSV file in the original format. The file is checked and described \\
+Train and test & Choose an algorithm and its settings, train it in seconds, read the scores, hide a network or an attack type \\
+Detect and explain & Give one connection or a whole file to the final model, change any value, read and download the reason \\
+Live monitor & Replay traffic, watch the alerts, set the alert level \\
+Results & Explore the answers to the three questions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\shot{shot_overview.png}{.40}{Dashboard: overview.}
+
+\subsection{From raw traffic to a prediction}
+The user gives the \textbf{original columns} of NetFlow v3 or CICIoT2023, not the prepared features. The module
+\file{src/inference.py} creates, encodes and scales the features exactly as in Section~5. This was verified on all 22 million
+rows: the largest difference from the features used for training is $2 \times 10^{-6}$. The saved models also give exactly the
+same test predictions as the notebooks.
+
+\shot{shot_train.png}{.46}{Dashboard: training and testing a model.}
+
+\subsection{Explaining a decision}
+A random forest can be explained exactly. A connection goes down each of the 200 trees; at every split, the probability of an
+attack changes, and the change is credited to the feature of that split \cite{saabas}. The starting probability plus all the
+credits equals the probability given by the model. Nothing is approximated.
+
+Figure~\ref{fig:shot_detect.png} shows an example. Each prediction comes with a short report: the decision, the five strongest clues with their value and the usual value in
+normal traffic, what the attack means, and what to do.
+
+\shot{shot_detect.png}{.60}{Dashboard: a detected attack, with the reasons of the decision.}
+
+\subsection{Control and simulation}
+The \textbf{alert level} is the main control. Lowering it catches more attacks and raises more false alarms; raising it does the
+opposite. The live monitor replays test traffic with the share of attacks chosen by the user, and shows the effect of this
+choice on caught attacks, missed attacks and false alarms (Figure~\ref{fig:shot_live.png}).
+
+\shot{shot_live.png}{.50}{Dashboard: live monitor replaying test traffic.}
+
+% ============================================================ 9
+\section{Conclusions}
+
+\subsection{Answers to the research questions}
+\begin{table}[H]\centering\small
+\caption{Summary of the answers.}\label{tab:answers}
+\begin{tabular}{lL{13.2cm}}
+\toprule
+\textbf{SQ1} & The service and the connection flags reveal an attack; packet sizes tell which type it is. Scans, password
+attacks, Mirai and spoofing each have a clear signature. \\
+\addlinespace
+\textbf{SQ2} & The same attack type is \textbf{not consistent} across networks: all 12 distribution tests reject equality, and a
+detector of one network scores 0.20--0.74 on another, against 0.88--1.00 at home. \\
+\addlinespace
+\textbf{SQ3} & On known networks the final model catches 98.8\,\% (NetFlow) and 96.9\,\% (CICIoT2023) of the attacks and names the
+correct type in 95.6\,\% and 93.9\,\% of the cases. On an unseen network, the macro-F1 falls to 0.18--0.62. \\
+\addlinespace
+\textbf{Main} & Traffic from several networks can train \textbf{one accurate detector for those networks}, if the data is cleaned of
+wrong labels, duplicates and lab fingerprints. Combining networks is \textbf{not enough} to protect a new one: it must first
+contribute its own labelled traffic. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Success criteria}
+\begin{itemize}
+  \item \textbf{Met:} every question is answered with evidence; the indicators of each family are identified; the reliability on
+        new networks is measured; the work is documented, reproducible and usable through the dashboard.
+  \item \textbf{Met for NetFlow, partly for CICIoT2023:} ``most attacks caught with few false alarms''. The share of normal
+        traffic flagged is 5.7\,\% for NetFlow but 19.7\,\% for CICIoT2023.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+  \item \textbf{Laboratory data.} The attacks were scripted in test networks. Real traffic is more varied.
+  \item \textbf{Mix of traffic.} CICIoT2023 has only 4.5\,\% normal windows in its test part. In a real network most traffic is normal,
+        so a larger share of the alerts would be false.
+  \item \textbf{Uneven difficulty.} Exploitation (NetFlow) and web and password attacks (CICIoT2023) are recognised much less well
+        than floods.
+  \item \textbf{Preparation fitted on all rows.} The scaling values and the selection of the features used all the data before the
+        split. They do not use the test predictions, but a stricter protocol would fit them on the training part only.
+  \item \textbf{Probability.} The attack probability is a score of the forest trained on balanced classes, not the real-world chance of
+        an attack.
+\end{itemize}
+
+\subsection{Future work}
+\begin{enumerate}
+  \item \textbf{Adapt to a new network:} measure how many labelled rows of a new network are enough to recover the accuracy.
+  \item \textbf{Detect the unknown:} add a model that learns only normal traffic, to catch attack types never seen before.
+  \item \textbf{Use sequences:} look at several connections of the same machine together, to find slow and quiet attacks.
+  \item \textbf{Connect the dashboard} to a live NetFlow collector.
+\end{enumerate}
+
+% ============================================================ refs
+\begin{thebibliography}{99}\small
+\addcontentsline{toc}{section}{References}
+\bibitem{luay2025} M.~Luay, S.~Layeghy, S.~Hosseininoorbin, M.~Sarhan, N.~Moustafa, M.~Portmann, ``Temporal Analysis of NetFlow
+Datasets for Network Intrusion Detection Systems,'' arXiv:2503.04404, 2025. Data:
+\url{https://staff.itee.uq.edu.au/marius/NIDS_datasets/}.
+\bibitem{sarhan2022} M.~Sarhan, S.~Layeghy, M.~Portmann, ``Towards a Standard Feature Set for Network Intrusion Detection System
+Datasets,'' \emph{Mobile Networks and Applications}, vol.~27, pp.~357--370, 2022.
+\bibitem{unsw} N.~Moustafa, J.~Slay, ``UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems,''
+\emph{MilCIS}, 2015.
+\bibitem{cic2018} I.~Sharafaldin, A.~H.~Lashkari, A.~A.~Ghorbani, ``Toward Generating a New Intrusion Detection Dataset and Intrusion
+Traffic Characterization,'' \emph{ICISSP}, 2018.
+\bibitem{ton} N.~Moustafa, ``A New Distributed Architecture for Evaluating AI-based Security Systems at the Edge: Network TON\_IoT
+Datasets,'' \emph{Sustainable Cities and Society}, vol.~72, 102994, 2021.
+\bibitem{bot} N.~Koroniotis, N.~Moustafa, E.~Sitnikova, B.~Turnbull, ``Towards the Development of Realistic Botnet Dataset in the
+Internet of Things for Network Forensic Analytics: Bot-IoT Dataset,'' \emph{Future Generation Computer Systems}, vol.~100,
+pp.~779--796, 2019.
+\bibitem{ciciot2023} E.~C.~P.~Neto et al., ``CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT
+Environment,'' \emph{Sensors}, vol.~23, no.~13, 5941, 2023. Data: \url{https://www.unb.ca/cic/datasets/iotdataset-2023.html}.
+\bibitem{arp} D.~Arp et al., ``Dos and Don'ts of Machine Learning in Computer Security,'' \emph{USENIX Security Symposium}, 2022.
+\bibitem{breiman} L.~Breiman, ``Random Forests,'' \emph{Machine Learning}, vol.~45, pp.~5--32, 2001.
+\bibitem{sklearn} F.~Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \emph{Journal of Machine Learning Research},
+vol.~12, pp.~2825--2830, 2011.
+\bibitem{saabas} A.~Saabas, ``Interpreting random forests,'' 2014.
+\url{http://blog.datadive.net/interpreting-random-forests/}.
+\bibitem{streamlit} Streamlit, open-source app framework. \url{https://streamlit.io}.
+\bibitem{crisp} P.~Chapman et al., \emph{CRISP-DM 1.0: Step-by-step Data Mining Guide}, SPSS, 2000.
+\end{thebibliography}
+
+% ============================================================ appendices
+\appendix
+\section{Source Code and Reproducibility}
+\textbf{Repository:} \url{https://github.com/Ahmed-Hammoda/cross-network-intrusion-analysis}
+
+\begin{table}[H]\centering\small
+\caption{Organisation of the source code.}\label{tab:code}
+\begin{tabular}{L{5.4cm}L{9.2cm}}
+\toprule
+File & Role \\
+\midrule
+\file{src/config.py} & Shared rules: taxonomy, cleaning, validation \\
+\file{src/redundancy.py} & Tests that find redundant features \\
+\file{src/inference.py} & Raw traffic $\rightarrow$ features $\rightarrow$ prediction $\rightarrow$ explanation \\
+\file{src/build_dashboard_assets.py} & Trains, verifies and saves the four final models \\
+\file{src/new_attack_test.py} & Test on attack types never seen \\
+\file{notebooks/01} to \file{05} & Understanding and cleaning of each dataset \\
+\file{notebooks/06} to \file{08} & Merge, exploratory analysis, feature engineering \\
+\file{notebooks/09} & Modelling and evaluation \\
+\file{dashboard/} & The dashboard: one file per page in \file{dashboard/views/} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{To rebuild everything:}
+\begin{lstlisting}
+pip install -r requirements.txt
+# put the raw files in data/raw/, then run the notebooks in order (see notebooks/README.md)
+python -m src.build_dashboard_assets    # final models and dashboard samples
+python -m src.new_attack_test           # table of the new attack types
+streamlit run dashboard/app.py
+\end{lstlisting}
+The raw data and the trained models are too large for the repository. About 16\,GB of memory is needed to rebuild them; every
+random step uses the same seed (42). Each cleaning and modelling decision is recorded with its reason in
+\file{docs/decision_log.md}.
+
+\section{Team Contributions}
+\begin{table}[H]\centering\small
+\begin{tabular}{lL{11.8cm}}
+\toprule
+Member & Contribution \\
+\midrule
+Ahmed Hamouda & Business understanding; UNSW-NB15 and CSE-CIC-IDS2018; cleaning and merge of the NetFlow data; its exploratory
+analysis and features; modelling; dashboard. \\
+Cyrine Chabbar & Understanding and quality checks of ToN-IoT and BoT-IoT; comparison of the datasets. \\
+Yassine Mtibaa & CICIoT2023: understanding, cleaning, exploratory analysis and feature engineering. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

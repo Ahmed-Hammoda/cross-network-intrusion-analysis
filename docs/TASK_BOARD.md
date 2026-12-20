@@ -183,5 +183,5 @@ data sets (majority-class baseline, logistic regression, random forest, gradient
 |---|---|---|
 | 9.1 | Final models saved and checked against the notebooks (100 % equal test predictions) | ✅ `src/build_dashboard_assets.py` |
 | 9.2 | Dashboard: load data, train and test, detect and explain, live monitor, results | ✅ `dashboard/` |
-| 9.3 | Slides (3) | ✅ `presentation/Cross_Network_Intrusion_Detection.pptx` |
-| 9.4 | Video (10 minutes at most) | ⬜ waiting for the three voice recordings, see `video/README.md` |
+| 9.3 | Slides (3) | ✅ submitted separately |
+| 9.4 | Video (10 minutes at most) | ⬜ to be submitted separately |

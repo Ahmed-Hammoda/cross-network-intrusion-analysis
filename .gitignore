@@ -12,10 +12,9 @@ data/processed/*
 # Trained models (over 1 GB), rebuilt by src/build_dashboard_assets.py
 models/*.joblib
 
-# Video: working files, voices and films stay on the computer
-video/work/
-video/voices/
-video/*.mp4
+# Video and slides stay on the computer, submitted separately
+video/
+presentation/
 
 # Keep small result tables
 !tables/*.csv

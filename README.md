@@ -49,7 +49,6 @@ Progress on every task is tracked in the [task board](docs/TASK_BOARD.md).
 | [Phase 4 — EDA, NetFlow](docs/phase4_eda_netflow.md) · [report (PDF)](report/eda/phase4_eda_report.pdf) | Statistics, plots, correlation, hypothesis tests of the merged NetFlow data |
 | [Phase 5 — Feature engineering, NetFlow](docs/phase5_features_netflow.md) · [report (PDF)](report/features/phase5_features_report.pdf) · [explained (PDF)](report/features/phase5_explained.pdf) | Creation, encoding, scaling, selection, final 44 features |
 | [Project report (PDF)](report/complete/cross_network_intrusion_report.pdf) | The complete project, from the question to the dashboard |
-| [Slides](presentation/Cross_Network_Intrusion_Detection.pptx) · [video](video/README.md) | Short presentation and how the video is made |
 | [Decision log](docs/decision_log.md) | Every cleaning, integration, EDA and feature decision |
 | [Team plan](docs/team_plan.md) | Who owns which datasets and notebooks |
 | [Notebook guide](notebooks/README.md) | Every notebook, its owner and the run order |
@@ -88,9 +87,7 @@ Then rebuild the processed files by running the notebooks in the order given in 
 ├── tables/                  Quality reports and summary tables (CSV)
 ├── figures/                 Plots for the report and slides
 ├── docs/                    Task board, dataset and attack descriptions, phase write-ups, decision log
-├── report/                  Phase reports (data problems, EDA, feature engineering) and the final report
-├── presentation/            Slides
-└── video/                   Script and recorder of the video
+└── report/                  Phase reports (data problems, EDA, feature engineering) and the final report
 ```
 
 ## Setup

@@ -7,8 +7,8 @@ Figures: `figures/NetFlow_fe_*.png` · Tables: `tables/NetFlow_fe_*.csv`
 > **Requirement:** explain feature selection, extraction/creation, encoding, and scaling/transformation when appropriate;
 > justify the final feature set.
 
-**No train/test split:** the project stops before modelling. The learned steps (scaling, the list of frequent application
-protocols, the selection) are fitted on all the data; before any model they must be refitted on the training part only.
+**No train/test split in this phase:** the split is made in the modelling phase (notebook 09). The learned steps (scaling, the list of frequent application
+protocols, the selection) are fitted on all the data, which the project report notes as a limitation.
 
 ## Steps and results
 

@@ -1,17 +1,9 @@
-# Report
+# Reports
 
-**Complete report:** [`complete/cross_network_intrusion_report.pdf`](complete/cross_network_intrusion_report.pdf), from the question to the models
-and the dashboard. The folder `final/` holds the earlier report, which stops at feature engineering.
-
-The final written report (LaTeX, written on Overleaf). Export the project from Overleaf and put the
-`.tex` sources and the compiled PDF here.
-
-Structure (follows the rubric):
-
-1. Business understanding — context, problem statement, research questions, success criteria
-2. Data understanding — sources, dimensions, variables, types, initial limitations
-3. Data preprocessing — quality findings, each treatment and its rationale, merge decisions
-4. Exploratory data analysis — labelled figures and tables, correlations, hypothesis tests
-5. Feature engineering — final features and how they support the objectives
-6. Conclusions and next steps — findings, limitations, future modelling
-7. References
+| Report | Content |
+|---|---|
+| [**Project report**](complete/cross_network_intrusion_report.pdf) | **The complete report: from the question to the models, the results and the dashboard** |
+| [First report](first_report/project_report.pdf) | Earlier and more detailed report of phases 1 to 5, before modelling |
+| [NetFlow data problems](data_problems/phase2_data_problems.pdf) | Every data problem, its evidence and the decision taken |
+| [Exploratory analysis](eda/phase4_eda_report.pdf) | Statistics, plots and hypothesis tests of the merged NetFlow data |
+| [Feature engineering](features/phase5_features_report.pdf) · [explained](features/phase5_explained.pdf) | How the final 44 features were built |

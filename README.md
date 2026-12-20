@@ -1,22 +1,40 @@
-# Cross-Network Intrusion Analysis (CRISP-DM)
+# Cross-Network Intrusion Detection
 
-Data Science project — MEDTECH, Computer System Engineering.
+CS434 Data Science project, MedTech, Computer System Engineering.
 
-We merge four NetFlow v3 intrusion-detection datasets that share the same 53 features into one
-unified dataset, analyse CICIoT2023 alongside it, and map every attack to one shared taxonomy of
-**9 attack families and 54 attack labels** across **5 network environments**.
+Can one detector protect different networks? We learn from **five public datasets (112 million rows)** recorded in five
+network environments, detect cyberattacks, name their type, explain every decision, and measure what still works on a
+network the model has never seen. The project follows the CRISP-DM process.
 
-**Main research question:** how can traffic collected from different network environments be used
-to detect cyberattacks and identify their type reliably, including on networks the detection model
-has never seen? Sub-questions in [Phase 1](docs/phase1_business_understanding.md).
+**Start here:** [project report (PDF)](report/complete/cross_network_intrusion_report.pdf) · [notebooks](notebooks/README.md) · [dashboard](#dashboard)
+
+![Dashboard: a detected attack and the reasons of the decision](docs/images/dashboard_detect.png)
+
+## Research questions and answers
+
+**Main question:** how can traffic collected from different network environments be used to detect cyberattacks and identify
+their type reliably, including on networks the detection model has never seen?
+
+| Question | Answer |
+|---|---|
+| **SQ1.** What reveals an attack? | The service used (port) and the connection flags. The size of the packets then tells which type it is. |
+| **SQ2.** Does the same attack behave the same way everywhere? | No. A detector of one network scores 0.88 to 1.00 (macro-F1) at home and 0.20 to 0.74 on the other networks. |
+| **SQ3.** How accurate is the model? | Accurate on the networks it learned (table below). Not reliable on a new network: macro-F1 falls to 0.18 to 0.62. |
+
+Final model, a random forest chosen on the validation part, on the test part:
+
+| Data | Attacks caught | Normal traffic flagged | Correct attack / normal | Correct type |
+|---|---|---|---|---|
+| NetFlow (4 networks merged) | 98.8 % | 5.7 % | 95.7 % | 95.6 % |
+| CICIoT2023 (smart devices) | 96.9 % | 19.7 % | 96.1 % | 93.9 % |
 
 ## Team
 
 | Member | Responsible for |
 |---|---|
-| Ahmed Hamouda | phase 1; NF-UNSW-NB15-v3, NF-CSE-CIC-IDS2018-v3; cleaning of the 4 NetFlow datasets, merge, EDA and feature engineering of the merged NetFlow data |
-| Cyrine Chabbar | NF-ToN-IoT-v3, NF-BoT-IoT-v3 (data understanding), dataset comparison |
-| Yassine Mtibaa | CICIoT2023 |
+| Ahmed Hamouda | Business understanding; UNSW-NB15 and CSE-CIC-IDS2018; cleaning, merge, exploratory analysis and features of the NetFlow data; modelling; dashboard |
+| Cyrine Chabbar | Understanding and quality checks of ToN-IoT and BoT-IoT; comparison of the datasets |
+| Yassine Mtibaa | CICIoT2023: understanding, cleaning, exploratory analysis and feature engineering |
 
 ## Phases
 
@@ -32,13 +50,11 @@ has never seen? Sub-questions in [Phase 1](docs/phase1_business_understanding.md
 | 8 | Modelling — baselines, random forest, gradient boosting, test on unseen networks and unseen attack types |
 | 9 | Deployment — interactive dashboard that detects attacks and explains each decision |
 
-Progress on every task is tracked in the [task board](docs/TASK_BOARD.md).
-
 ## Project documents
 
 | Document | Content |
 |---|---|
-| [Task board](docs/TASK_BOARD.md) | Every phase and task, owner and status |
+| [**Project report (PDF)**](report/complete/cross_network_intrusion_report.pdf) | **The complete project, from the question to the dashboard** |
 | [Datasets](docs/datasets.md) | Description, provenance, size and known issues of each dataset |
 | [Attack taxonomy](docs/attack_taxonomy.md) | All 54 attacks described and grouped into 9 families |
 | [Phase 1 — Business understanding](docs/phase1_business_understanding.md) | Context, problem, research questions, success criteria |
@@ -48,9 +64,7 @@ Progress on every task is tracked in the [task board](docs/TASK_BOARD.md).
 | [CICIoT2023 feature dictionary](docs/ciciot_feature_dictionary.md) | The 39 CICIoT2023 features |
 | [Phase 4 — EDA, NetFlow](docs/phase4_eda_netflow.md) · [report (PDF)](report/eda/phase4_eda_report.pdf) | Statistics, plots, correlation, hypothesis tests of the merged NetFlow data |
 | [Phase 5 — Feature engineering, NetFlow](docs/phase5_features_netflow.md) · [report (PDF)](report/features/phase5_features_report.pdf) · [explained (PDF)](report/features/phase5_explained.pdf) | Creation, encoding, scaling, selection, final 44 features |
-| [Project report (PDF)](report/complete/cross_network_intrusion_report.pdf) | The complete project, from the question to the dashboard |
 | [Decision log](docs/decision_log.md) | Every cleaning, integration, EDA and feature decision |
-| [Team plan](docs/team_plan.md) | Who owns which datasets and notebooks |
 | [Notebook guide](notebooks/README.md) | Every notebook, its owner and the run order |
 
 ## Datasets
@@ -77,70 +91,57 @@ Then rebuild the processed files by running the notebooks in the order given in 
 ## Repository structure
 
 ```
-├── src/                     Shared code: config.py (rules), redundancy.py, inference.py (raw traffic → explained prediction),
-│                            build_dashboard_assets.py (final models), new_attack_test.py
+├── src/                     Shared code: config.py (cleaning rules and attack families), redundancy.py (feature selection),
+│                            inference.py (raw traffic → explained prediction), build_dashboard_assets.py (final models),
+│                            new_attack_test.py (test on unseen attack types)
+├── notebooks/               The analysis, numbered in run order (see notebooks/README.md)
 ├── dashboard/               Streamlit dashboard, one file per page in views/
-├── models/                  The four final models (git-ignored, rebuilt by build_dashboard_assets.py)
-├── data/raw/                Downloaded datasets (git-ignored)
-├── data/processed/          Cleaned, merged and feature Parquet files (git-ignored, rebuilt by the notebooks)
-├── notebooks/               Our code — see notebooks/README.md for what each member delivers
-├── tables/                  Quality reports and summary tables (CSV)
-├── figures/                 Plots for the report and slides
-├── docs/                    Task board, dataset and attack descriptions, phase write-ups, decision log
-└── report/                  Phase reports (data problems, EDA, feature engineering) and the final report
+├── models/                  Description of the final models (the model files are over 1 GB and are rebuilt, see Dashboard)
+├── data/                    raw/ and processed/: downloaded and rebuilt files, not in the repository
+├── tables/                  Quality reports and result tables (CSV)
+├── figures/                 Plots
+├── docs/                    Dataset and attack descriptions, phase write-ups, decision log
+└── report/                  Project report and phase reports (PDF)
 ```
 
 ## Setup
 
+Python 3.12, about 16 GB of memory for the full data.
+
 ```bash
-git clone <repo-url>
-cd <repo-name>
+git clone https://github.com/Ahmed-Hammoda/cross-network-intrusion-analysis.git
+cd cross-network-intrusion-analysis
 pip install -r requirements.txt
-jupyter notebook
 ```
+
+The notebooks can be read on GitHub with all their outputs. To run them again, download the datasets (see above) and follow
+the [run order](notebooks/README.md#run-order-to-rebuild-the-data).
 
 ## Dashboard
 
 ```bash
-python -m src.build_dashboard_assets   # once, after the 09 notebooks: final models and samples (about 10 minutes)
+python -m src.build_dashboard_assets   # once, after the notebooks: trains and saves the final models (about 10 minutes)
 streamlit run dashboard/app.py         # opens http://localhost:8501
 ```
 
-Pages: overview, load data (project traffic or your own CSV), train and test, detect and explain, live monitor, results.
+| Page | What it does |
+|---|---|
+| Overview | Main scores and workflow |
+| Load data | Open the test traffic or your own CSV file, with automatic checks |
+| Train and test | Train a model with your settings, hide a network or an attack type, and see the scores |
+| Detect and explain | Decision of the final model, its reasons, and the effect of changing a value |
+| Live monitor | Replay traffic and control the alert level |
+| Results | Answers to the research questions |
+
 `python -m dashboard.check` verifies the models on raw files and that every explanation adds up to the prediction.
 
-Each notebook starts with:
+## Method rules
 
-```python
-import sys; sys.path.append("..")
-from src.config import *
-```
-
-## Team rules
-
-1. Everyone uses the shared functions in `src/config.py` (`clean`, `map_labels`, `validate`, …) — nobody
-   re-implements them, so differences between networks reflect the traffic, not our preprocessing.
-   NetFlow keeps one row per different behaviour (`collapse_behaviours`, no cap); CICIoT2023 keeps at most
-   200,000 rows per label (`sample_per_label`).
-2. Any change to the taxonomy or cleaning rules is agreed by the team first and logged in
-   `docs/decision_log.md`.
-3. No scaling, log transforms or encoding per dataset — that is feature engineering (phase 5), done once on
-   the merged data. The models use a split grouped by feature vector
-   (70 / 15 / 15); the scaling and selection of phase 5 were fitted on all the data (noted as a limitation).
-4. Each member works only in their own notebooks to avoid merge conflicts.
-5. Update your rows in the [task board](docs/TASK_BOARD.md) when you finish a task.
-
-## Git workflow
-
-```bash
-git pull                      # always start by getting the team's latest work
-# ... work in your own notebook ...
-git add notebooks/01_unsw.ipynb tables/ figures/ docs/
-git commit -m "UNSW: phase 2 data understanding"
-git push
-```
-
-Clear notebook outputs that contain large printed tables before committing, to keep the repository small.
+1. Every dataset goes through the same functions of `src/config.py`, so differences between networks come from the traffic, not from the cleaning.
+2. Identical feature vectors always stay in the same part (70 % training, 15 % validation, 15 % test).
+3. The model is chosen on the validation part, before the test part is opened.
+4. IP addresses, times and lab settings are never features.
+5. Every decision is written in the [decision log](docs/decision_log.md).
 
 ## References
 

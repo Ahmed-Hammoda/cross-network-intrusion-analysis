@@ -12,10 +12,6 @@ data/processed/*
 # Trained models (over 1 GB), rebuilt by src/build_dashboard_assets.py
 models/*.joblib
 
-# Video and slides stay on the computer, submitted separately
-video/
-presentation/
-
 # Keep small result tables
 !tables/*.csv
 
@@ -33,7 +29,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# LaTeX build files (the .tex and .pdf are kept)
+# LaTeX sources and build files (only the .pdf is kept)
+*.tex
 *.aux
 *.log
 *.out

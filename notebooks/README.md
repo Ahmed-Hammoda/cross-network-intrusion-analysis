@@ -1,6 +1,6 @@
 # Notebooks
 
-Each member works only in their own notebooks, which keeps the team free of git conflicts. Every notebook starts with:
+Every notebook starts with:
 
 ```python
 import sys; sys.path.append("..")
@@ -48,12 +48,6 @@ The large files (17–27 million rows) need about 16 GB of RAM; the notebooks lo
   (`docs/decision_log.md`, `report/data_problems/phase2_data_problems.pdf`).
 - **NetFlow:** one row per different behaviour with a `count` column (identical flows merged), no sampling cap.
   **CICIoT2023:** at most 200,000 rows per label (`sample_per_label`).
-- **No modelling in the project:** phase 5 has no train/test split; the steps that learn from the data must be refitted
-  on a training part before any model.
+- **Split before modelling:** identical feature vectors always stay in the same part (70 / 15 / 15), the model is chosen on the
+  validation part, and the test part is opened once. The scaling and selection of phase 5 were fitted on all the data (a noted limitation).
 - Every result is followed by a short **"Interpretation."** cell.
-
-## Before you commit
-
-- Restart the kernel and run all cells, so the notebook runs cleanly from top to bottom.
-- Clear very large outputs to keep the repository small.
-- Never commit files from `data/` (they are ignored automatically).
